@@ -13,7 +13,7 @@ Audience: international classmates, presentation given in English. Michael write
 - A preview copy also lives as a claude.ai artifact; the repo is the source of truth.
 
 ## How it’s built
-Plain HTML/CSS/JS, no framework, no build step to present. Opening `index.html` from disk works offline.
+Plain HTML/CSS/JS, no framework, no build step to present. Opening `index.html` from disk works offline: to present, copy `index.html`, `css/`, `js/`, `fonts/`, `img/` and `media/` (about 5 MB; `tools/` is not needed).
 
 ```
 index.html        slide markup (one <section class="slide"> per slide)
@@ -30,14 +30,21 @@ Engine conventions (js/deck.js):
 - Canvas is fixed 1920×1080, scaled to fit. Keys: →/Space next, ← back, F fullscreen, N speaker notes. URL hash `#n` = slide n.
 - Click steps: any element with `data-at="k"` gets class `.on` at step k; `data-until="k"` hides it from step k. `.st` = animates in on its step; `.in` / `.pop` = animate on slide arrival with `--i` stagger.
 - Speaker notes: `<aside class="notes">` inside each section (include rough timings).
-- Photos: `.ph[data-photo=key]` shows a placeholder until `MEDIA.photo[key]` loads. Audio: `.aud[data-audio=key]` button; shows “add media/…” if the file is missing.
+- Photos: `.ph[data-photo=key]` shows a placeholder until `MEDIA.photo[key]` loads (background-image, `cover`, centred; light slides must set only `background-color`, or the crop resets). Audio: `.aud[data-audio=key]` button; shows “add media/…” if the file is missing.
 - Colombia maps come from DANE department borders (tools/data/dptos.geojson), Mercator-fitted to a 1000×1150 viewBox. All places/peoples are given as lon/lat in tools/build-maps.mjs and checked against the department they must fall in (warnings printed). Size comparisons use azimuthal equal-area projections at the same scale (true size).
 - Typography: Fraunces (headings) + DM Sans (text), local woff2 in fonts/. Palette: ink #0F1B2D, paper #F5EFE3, gold #F4B41A, red #D64933; region/axis colours are in deck.js (NAT, AX).
 
-## Slides (19)
-1 Title · 2 Who am I (4 Manizales photos, Colombia map, Shanghai→Manizales 15,600 km) · 3 Where is Colombia (world map) · 4 How big (steps: Europe → Spain+France+Portugal → Africa/Ethiopia ×26 → China ×8) · 5 Geography (3 cordilleras, Magdalena & Cauca with arrows) · 6 Six natural regions · 7 Postcards (8 places, one per region; lines must not cross) · 8 First peoples (115 peoples, 65 languages; red = today, gold = ancient cultures) · 9 Three roots (Indigenous / African / European + 9 instrument photos) · 10 Tiple (national instrument) · 11 Five instruments with sounds (accordion, guacharaca, marimba, cununo, arpa — source colombia.co) · 12 Twelve musical axes · 13–18 Regions: Caribbean, Pacific, Andes, Plains, Amazon, Islands (landscape + costume photo, rhythms, instruments, music clip, UNESCO fact) · 19 Closing + QR.
+## Slides (20)
+1 Title · 2 Who am I (4 Manizales photos, Colombia map, Shanghai→Manizales 15,600 km) · 3 Where is Colombia (world map centred on 150°E like world maps in China, China highlighted and labelled 中国; Colombia label sits to its left) · 4 How big (steps: Europe → Spain+France+Portugal → Africa/Ethiopia ×26 → China ×8) · 5 Geography (3 cordilleras, Magdalena & Cauca with arrows) · 6 Six natural regions · 7 Postcards (8 places, one per region, 200 px circles; lines must not cross) · 8 First peoples, “Each land, its own people” (115 peoples, 65 languages; red dots = Indigenous peoples today, gold diamonds = ancient cultures before 1500) · 9 Three roots (Indigenous / African / European + 9 instrument photos) · 10 Tiple (national instrument; the photo frame matches the photo’s shape so nothing is cropped) · 11 Five instruments with sounds (accordion, guacharaca, marimba, cununo, arpa — source colombia.co) · 12 Twelve musical axes · 13–18 Regions: Caribbean, Pacific, Andes, Los Llanos, Amazon, Insular Region (310 px landscape + dance photos, rhythms, instruments, music clip, UNESCO fact) · 19 Música decembrina (December party music, not carols: season timeline Velitas → Reyes, the bands, 3 photos in a triangle, one clip) · 20 Closing + QR.
 
-10 minutes is tight for 19 slides. If asked to cut: merge 3+4, play only 2 of the 5 instrument sounds.
+10 minutes is tight for 20 slides. If asked to cut: merge 3+4, play only 2 of the 5 instrument sounds.
+
+## Michael’s style decisions (keep them)
+- **No dashes in slide text or speaker notes.** Use colons; use commas or brackets where a colon reads badly.
+- **Don’t translate names.** Llanos stay “Los Llanos” (eyebrow “Orinoquía”); the insular region is “Insular Region” in English, never “Islands”. Map labels and legends say “Llanos” and “Insular”, not “plains”/“islands”. Caribbean, Pacific, Andes and Amazon keep their English names.
+- The Andes dance is just **“Bambuco”**.
+- The world map is Pacific-centred on purpose: the audience is in China.
+- He prefers fewer words and bigger pictures on a slide.
 
 ## Facts and sources (keep sources on-slide as small footnotes)
 - Musical axes: “Ejes musicales de Colombia”, Wikipedia (es).
@@ -49,13 +56,17 @@ Engine conventions (js/deck.js):
 Michael cares about accuracy: verify any new fact or location against an official/primary source before adding it, and add the source as a footnote.
 
 ## Status / next steps
-- [ ] Michael adds photos and audio to `media/` (exact names in media/README.md / js/media.js). After adding: check each slide visually (crop/brightness), trim clips (instrument 5–10 s, regional music 15–20 s), compress photos (~800 px long side).
+- [x] Photos for slides 2–18: 36 files in `media/`, all .jpg, max 1200 px long side, with the exact names from js/media.js. He saves them in any format/name; convert with Pillow (EXIF-rotate, flatten transparency on white, resize, quality 85) and rename to the expected key. Sources per file: `media/images-sources.txt`.
+- [ ] Photos for slide 19: `dec-velitas.jpg`, `dec-party.jpg`, `dec-anoviejo.jpg`.
+- [ ] Audio: none added yet (13 slots: 6 instruments, 6 regions, `music-decembrina.mp3`). Trim clips (instrument 5–10 s, regional music 15–20 s).
+- [ ] Slide 19 band list (Corraleros de Majagual, Rodolfo Aicardi, Los Hispanos, Lisandro Meza, Pastor López, Billo’s Caracas Boys) is unverified; Pastor López and Billo’s are Venezuelan.
+- [ ] The QR points to github.io, which may not open on classmates’ phones in China without a VPN.
 - [ ] Put song names into `MEDIA.audioLabel` subtitles (currently “[song name]”).
-- [ ] Fill the **Credits** table in README.md for every media file (author, source, license). The repo is public: prefer his own photos or Wikimedia Commons / CC-licensed media; keep commercial song clips short.
+- [ ] **Credits** table in README.md lists every photo’s source, but licenses are “Not checked”: verify them. The repo is public: prefer his own photos or Wikimedia Commons / CC-licensed media; keep commercial song clips short.
 - [ ] Rehearse timing; trim if over 10 min.
 - [ ] Later: move into his personal website repo and regenerate the QR.
 
 ## Environment notes
-- Windows + PowerShell. Keep the repo OUTSIDE OneDrive (OneDrive locks `.git` files). Clone lives at `C:\Users\micha\repos\colombia-music`.
+- Windows + PowerShell. Keep the repo OUTSIDE OneDrive (OneDrive locks `.git` files). Clone lives at `C:\Users\micha\Documents\github-repos\colombia-music`.
 - He is in mainland China: GitHub, npm and Anthropic need Astrill VPN (full-VPN mode preferred; fallback OpenWeb + `git config --global http(s).proxy http://127.0.0.1:PORT`). If a push/pull fails with “connection reset”, it’s the VPN, not the repo.
 - Commit messages: short, imperative, in English. Push to `main` (GitHub Pages deploys from `main` / root).
