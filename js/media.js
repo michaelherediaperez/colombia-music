@@ -9,6 +9,9 @@ window.MEDIA = {
     // slide 2 — Manizales
     manizales1: 'media/manizales-1.jpg', manizales2: 'media/manizales-2.jpg',
     manizales3: 'media/manizales-3.jpg', manizales4: 'media/manizales-4.jpg',
+    manizales5: 'media/manizales-5.jpg', manizales6: 'media/manizales-6.jpg', manizales7: 'media/manizales-7.jpg', // 5 to 7: Nicolás Ramírez (@jnramirezgiraldo)
+    // slide 5: relief map (Servicio Geológico Colombiano)
+    relief: 'media/relieve.jpg',
     // slide 7 — postcards
     sierra: 'media/place-sierra-nevada.jpg', ruiz: 'media/place-nevado-del-ruiz.jpg',
     tatacoa: 'media/place-tatacoa.jpg', lajas: 'media/place-las-lajas.jpg',
@@ -26,23 +29,38 @@ window.MEDIA = {
     'region-llanos': 'media/region-llanos.jpg', 'dress-llanos': 'media/dress-llanos.jpg',
     'region-amazonia': 'media/region-amazonia.jpg', 'dress-amazonia': 'media/dress-amazonia.jpg',
     'region-islas': 'media/region-islas.jpg', 'dress-islas': 'media/dress-islas.jpg',
-    // slide 19 — música decembrina
-    'dec-velitas': 'media/dec-velitas.jpg', 'dec-party': 'media/dec-party.jpg', 'dec-anoviejo': 'media/dec-anoviejo.jpg',
+    // slide 19: música decembrina (seven circles, no captions)
+    navidad1: 'media/navidad-1.jpg', navidad2: 'media/navidad-2.jpg', navidad3: 'media/navidad-3.jpg', navidad4: 'media/navidad-4.jpg',
+    navidad5: 'media/navidad-5.jpg', navidad6: 'media/navidad-6.jpg', navidad7: 'media/navidad-7.jpg',
   },
   audio: {
-    tiple: 'media/sound-tiple.mp3',
-    accordion: 'media/sound-accordion.mp3', guacharaca: 'media/sound-guacharaca.mp3',
-    marimba: 'media/sound-marimba.mp3', cununo: 'media/sound-cununo.mp3', arpa: 'media/sound-arpa.mp3',
-    caribe: 'media/music-caribe.mp3', pacifico: 'media/music-pacifico.mp3', andes: 'media/music-andes.mp3',
-    llanos: 'media/music-llanos.mp3', amazonia: 'media/music-amazonia.mp3', islas: 'media/music-islas.mp3',
-    decembrina: 'media/music-decembrina.mp3',
+    intro: 'records/intro-sample.mp3',   // slide 1: starts when the deck opens, stops on slide 2
+    tiple: 'records/sound-tiple.mp3',
+    accordion: 'records/sound-accordion.mp3', guacharaca: 'records/sound-guacharaca.mp3',
+    marimba: 'records/sound-marimba.mp3', cununo: 'records/sound-cununo.mp3', arpa: 'records/sound-arpa.mp3',
+    caribe: 'records/music-caribe.mp3', pacifico: 'records/music-pacifico.mp3', andes: 'records/music-andes.mp3',
+    llanos: 'records/music-llanos.mp3', amazonia: 'records/music-amazonia.mp3', islas: 'records/music-insular.mp3',
+    decembrina: 'records/music-decembrina.mp3',
   },
+  // Slide 20: my playlist. Each click shows the next cover and plays its clip (pre-cut, about 5 to 8 s).
+  // Files: media/song-[artist].jpg and records/song-[artist].mp3
+  playlist: [
+    { song: 'Inevitable', artist: 'Shakira', photo: 'media/song-shakira.jpg', audio: 'records/song-shakira.mp3' },
+    { song: 'Es por ti', artist: 'Juanes', photo: 'media/song-juanes.jpg', audio: 'records/song-juanes.mp3' },
+    { song: 'De donde vengo yo', artist: 'ChocQuibTown', photo: 'media/song-choquibtown.jpg', audio: 'records/song-choquibtown.mp3' },
+    { song: 'Te invito', artist: 'Herencia de Timbiquí', photo: 'media/song-herencia-timbiqui.jpg', audio: 'records/song-herencia-timbiqui.mp3' },
+    { song: 'Las flores', artist: 'Tambor Hembra ft. Martina Camargo', photo: 'media/song-tambor-hembra.jpg', audio: 'records/song-tambor-hembra.mp3' },
+    { song: 'Cómo quema el frío', artist: 'José Luis Carrascal', photo: 'media/song-jose-luis.jpg', audio: 'records/song-jose-luis.mp3' },
+    { song: 'Alakrán', artist: 'Feid', photo: 'media/song-feid.jpg', audio: 'records/song-feid.mp3' },
+    { song: 'Matadora', artist: 'KAROL G', photo: 'media/song-karolg.jpg', audio: 'records/song-karolg.mp3' },
+  ],
+  secs: 10,   // longest a playlist clip may play; shorter clips play to their end, fading out in the last second
   // Button labels: [title, subtitle]. Put the song names in the subtitles.
   audioLabel: {
-    tiple: ['Listen: the tiple', '[song name]'],
+    tiple: ['Listen: the tiple', 'Vino tinto (pasillo) · Fulgencio García'],
     accordion: ['Listen', ''], guacharaca: ['Listen', ''], marimba: ['Listen', ''], cununo: ['Listen', ''], arpa: ['Listen', ''],
-    caribe: ['Listen: cumbia', '[song name]'], pacifico: ['Listen: currulao', '[song name]'], andes: ['Listen: bambuco', '[song name]'],
-    llanos: ['Listen: joropo', '[song name]'], amazonia: ['Listen: Amazon', '[song name]'], islas: ['Listen: calypso', '[song name]'],
-    decembrina: ['Listen: música decembrina', '[song name]'],
+    caribe: ['Listen: puya', 'La puya rebelde'], pacifico: ['Listen: juga', 'La guayabita'], andes: ['Listen: bambuco', 'Flor de romero'],
+    llanos: ['Listen: zumbaquezumba', 'Zumbaquezumba'], amazonia: ['Listen: Amazon', 'Madre selva · Grupo Putumayo'], islas: ['Listen: soca', 'Rub a Dub'],
+    decembrina: ['Listen: música decembrina', 'Los sabanales · Los Corraleros de Majagual'],
   },
 };

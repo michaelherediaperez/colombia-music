@@ -99,6 +99,11 @@ svg.map path.dp{stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
 .root .pics > div{width:150px}
 
 /* postcards */
+.song{text-align:center;cursor:pointer}
+.song .ph{transition:border-color .3s,box-shadow .3s}
+.song.playing .ph{border-color:var(--gold);box-shadow:0 0 0 6px rgba(244,180,26,.35),0 18px 40px rgba(0,0,0,.35)}
+.song .t{font:600 28px/1.15 var(--serif);margin-top:16px;color:var(--paper)}
+.song .a{font:500 21px/1.2 var(--sans);margin-top:6px;color:#9FB0CC}
 .pc{position:absolute;display:flex;align-items:center;gap:22px}
 .pc.st{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.08);transition:transform 1s cubic-bezier(.2,.9,.25,1.1),opacity .5s}
 .pc.st.on{opacity:1;transform:none}

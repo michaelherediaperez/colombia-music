@@ -62,7 +62,7 @@ inst-accordion.jpg
 https://www.radionacional.co/cultura/tradiciones/historia-del-acordeon-en-la-guajira-vallenato-en-colombia
 
 inst-tiple.jpg
-https://es.wikipedia.org/wiki/Tiple#/media/Archivo:Tiple.jpg
+https://www.youtube.com/watch?v=jnSOERySch4&list=RDjnSOERySch4&start_radio=1
 
 inst-guacharaca.jpg
 https://portalvallenato.net/2013/07/29/la-historia-de-la-guacharaca/
@@ -105,3 +105,9 @@ https://es.wikipedia.org/wiki/Providencia_y_Santa_Catalina_Islas
 
 dress-islas.png
 https://regionesnaturalescolombia.com/insular/bailes-tipicos-de-la-region-insular/#google_vignette
+
+relieve.png
+https://www2.sgc.gov.co/MGC/Paginas/mgcr1M2020.aspx
+
+relieve.png
+Servicio Geológico Colombiano, Mapa Geológico de Colombia en Relieve 2020 (sgc.gov.co)

@@ -60,15 +60,6 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
   const [x, y] = D.pins.manizales;
   mapSVG($('#meMap'), { fill: d => d.c === '17' ? '#D64933' : '#D9CFBB',
     extra: `<circle class="pulse" cx="${x}" cy="${y}" r="10" fill="none" stroke="#D64933" stroke-width="6"/><circle cx="${x}" cy="${y}" r="16" fill="#D64933" stroke="#F5EFE3" stroke-width="4"/>` });
-  const m = D.mini;
-  $('#miniMap').innerHTML =
-    `<path d="${m.sphere}" fill="#E4DAC6"/><path d="${m.land}" fill="#CBBFA6"/>` +
-    `<path d="${m.china}" fill="#9AA9C4"/><path d="${m.col}" fill="#D64933"/>` +
-    `<path class="draw auto" d="${m.arc}" fill="none" stroke="#D64933" stroke-width="3.5" stroke-dasharray="3000" style="transition-delay:.9s"/>` +
-    `<circle cx="${m.sh[0]}" cy="${m.sh[1]}" r="7" fill="#0F1B2D"/><circle cx="${m.mz[0]}" cy="${m.mz[1]}" r="7" fill="#D64933"/>` +
-    `<text x="${m.sh[0]}" y="${m.sh[1] + 30}" text-anchor="middle" style="font:600 20px 'DM Sans',Arial" fill="#0F1B2D">Shanghai</text>` +
-    `<text x="${m.mz[0]}" y="${m.mz[1] + 30}" text-anchor="middle" style="font:600 20px 'DM Sans',Arial" fill="#D64933">Manizales</text>`;
-  $('#kmText').textContent = m.km.toLocaleString('en-US') + ' km';
 }
 
 /* 3 · world */
@@ -167,27 +158,26 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
     { k: 'pacific', p: 'nuqui', t: 'Pacific coast', s: 'Jungle, rain and humpback whales' },
     { k: 'tatacoa', t: 'Tatacoa Desert', s: 'A desert in the middle of the Andes' },
     { k: 'lajas', t: 'Las Lajas, Nariño', s: 'A church built across a canyon' },
-  ];
-  const right = [
-    { k: 'sierra', t: 'Sierra Nevada de Santa Marta', s: 'Snowy peaks next to the Caribbean' },
-    { k: 'ruiz', t: 'Nevado del Ruiz', s: 'The volcano above my city' },
-    { k: 'cano', t: 'Caño Cristales', s: '“River of five colours”' },
     { k: 'amazon', p: 'leticia', t: 'Amazon rainforest', s: 'Leticia, where Colombia, Brazil and Peru meet' },
   ];
-  const RAD = 200;
+  const right = [
+    { k: 'sierra', t: 'Sierra Nevada de Santa Marta', s: 'Snowy peaks next to the Caribbean', r: 200, cy: 390 },
+    { k: 'ruiz', t: 'Nevado del Ruiz', s: 'The volcano above my city', r: 290, cy: 650 },
+    { k: 'cano', t: 'Caño Cristales', s: '“River of five colours”', r: 200, cy: 930 },
+  ];
   let order = [], lines = '', html = '';
-  left.forEach((c, i) => order.push({ ...c, side: 'left', cx: 470, cy: 345 + i * 202 }));
-  right.forEach((c, i) => order.push({ ...c, side: 'right', cx: 1450, cy: 170 + i * 238 }));
+  left.forEach((c, i) => order.push({ ...c, side: 'left', r: 186, cx: 470, cy: 130 + i * 205 }));
+  right.forEach(c => order.push({ ...c, side: 'right', cx: 1460 }));
   // click order: walk the map from north to south, alternating sides
   order.sort((a, b) => pin(a.p || a.k)[1] - pin(b.p || b.k)[1]);
   order.forEach((c, i) => {
-    const [px, py] = pin(c.p || c.k);
-    const edgeX = c.side === 'left' ? c.cx + RAD / 2 : c.cx - RAD / 2;
+    const [px, py] = pin(c.p || c.k), R = c.r;
+    const edgeX = c.side === 'left' ? c.cx + R / 2 : c.cx - R / 2;
     lines += `<g class="st fade" data-at="${i + 1}"><line x1="${px}" y1="${py}" x2="${edgeX}" y2="${c.cy}" stroke="#F4B41A" stroke-width="2.5" stroke-dasharray="6 6"/><circle cx="${px}" cy="${py}" r="9" fill="#F4B41A" stroke="#0F1B2D" stroke-width="3"/></g>`;
-    const circle = ph(c.k, 'photo', 'rel', `width:${RAD}px;height:${RAD}px;border-width:5px;flex:none`);
+    const circle = ph(c.k, 'photo', 'rel', `width:${R}px;height:${R}px;border-width:5px;flex:none`);
     const tx = `<div class="tx"><b>${c.t}</b><span>${c.s}</span></div>`;
-    const left0 = c.side === 'left' ? c.cx - RAD / 2 - 22 - 260 : c.cx - RAD / 2;
-    html += `<div class="pc st ${c.side}" data-at="${i + 1}" style="left:${left0}px;top:${c.cy - RAD / 2}px;--dx:${px - c.cx}px;--dy:${py - c.cy}px">${c.side === 'left' ? tx + circle : circle + tx}</div>`;
+    const left0 = c.side === 'left' ? c.cx - R / 2 - 22 - 260 : c.cx - R / 2;
+    html += `<div class="pc st ${c.side}" data-at="${i + 1}" style="left:${left0}px;top:${c.cy - R / 2}px;--dx:${px - c.cx}px;--dy:${py - c.cy}px">${c.side === 'left' ? tx + circle : circle + tx}</div>`;
   });
   $('#postLines').innerHTML = lines;
   $('#postcards').innerHTML = html;
@@ -250,6 +240,16 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
       <p style="font:500 26px/1.15 var(--sans);color:var(--paper)">${AX[k].n}</p></div>`));
 }
 
+/* 20 · my playlist: each click reveals a song and plays a short clip of it */
+{
+  $('#playGrid').innerHTML = (M.playlist || []).map((x, i) => {
+    M.photo['song' + i] = x.photo;
+    return `<div class="song st" data-at="${i + 1}" data-song="${i}">
+      ${ph('song' + i, 'cover', 'sq rel', 'width:250px;height:250px;margin:0 auto;border-radius:20px;border-width:5px')}
+      <p class="t">${x.song}</p><p class="a">${x.artist}</p></div>`;
+  }).join('');
+}
+
 /* 19 · música decembrina */
 {
   const days = [['Dec 7', 'Velitas', 'Night of candles'], ['Dec 16 to 24', 'Novena', 'Prayers, carols, food'],
@@ -258,11 +258,11 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
     <div style="width:40px;height:40px;margin:0 auto;border-radius:50%;background:var(--red);border:6px solid var(--paper)"></div>
     <p style="font:700 20px/1 var(--sans);color:var(--red);margin-top:12px;letter-spacing:.06em">${d.toUpperCase()}</p>
     <p style="font:600 28px/1.1 var(--serif);margin-top:8px">${n}</p></div>`).join('');
-  // Three big photos in a triangle: two on top, one below in the middle. Names sit on the circles.
-  const D = 320, pics = [['dec-velitas', 'Velitas', 20, 0], ['dec-party', 'The party', 460, 0], ['dec-anoviejo', 'Año Viejo', 240, 310]];
-  $('#decPhotos').innerHTML = pics.map(([k, n, x, y], i) => `<div class="pop" style="--i:${i + 3};position:absolute;left:${x}px;top:${y}px;width:${D}px;height:${D}px">
-    ${ph(k, n, 'rel', `width:${D}px;height:${D}px;border-color:#fff8ec`)}
-    <p style="position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);white-space:nowrap;font:600 30px/1 var(--serif);background:var(--ink);color:var(--paper);padding:12px 24px;border-radius:999px">${n}</p></div>`).join('');
+  // Seven photos in a honeycomb (2, 3, 2), no captions.
+  const D = 236, G = 254, H = 222, X0 = 28;
+  const spots = [[X0 + G / 2, 0], [X0 + G * 1.5, 0], [X0, H], [X0 + G, H], [X0 + G * 2, H], [X0 + G / 2, 2 * H], [X0 + G * 1.5, 2 * H]];
+  $('#decPhotos').innerHTML = spots.map(([x, y], i) => `<div class="pop" style="--i:${i + 3};position:absolute;left:${x}px;top:${y}px">
+    ${ph('navidad' + (i + 1), 'Navidad ' + (i + 1), 'rel', `width:${D}px;height:${D}px;border-color:#fff8ec`)}</div>`).join('');
   $('#decBands').innerHTML = ['Los Corraleros de Majagual', 'Rodolfo Aicardi', 'Los Hispanos', 'Lisandro Meza', 'Pastor López', 'Billo’s Caracas Boys']
     .map(b => `<span class="chip" style="font-size:22px;padding:10px 18px">${b}</span>`).join('');
 }
@@ -306,7 +306,7 @@ const REGIONS = [
     const capColor = r.theme === 'dark' ? 'var(--paper)' : 'var(--ink)';
     return `<section class="slide ${r.theme} spot" id="s-${r.id}" style="--rc:${rc}">
       <svg class="abs map" id="m-${r.id}" style="left:110px;top:110px;width:640px;height:736px" viewBox="0 0 1000 1150"></svg>
-      <div class="aud in abs" data-audio="${r.id}" style="--i:5;left:128px;top:880px;width:640px"></div>
+      <div class="aud in abs" data-audio="${r.id}" data-play-at="1" style="--i:5;left:128px;top:880px;width:640px"></div>
       <div class="abs" style="left:860px;top:110px;width:640px">
         <p class="eyebrow in" style="--i:0;color:var(--rc)">${String(ri + 1).padStart(2, '0')} · ${r.es}</p>
         <h2 class="title in" style="--i:1;margin-top:18px;font-size:${r.size || 100}px;white-space:nowrap">${r.name}</h2>
@@ -323,7 +323,7 @@ const REGIONS = [
         ${ph('dress-' + r.id, 'costume', 'rel', 'width:310px;height:310px;border-color:var(--rc)')}
         <p class="cap" style="color:${capColor}">The dance<small>${r.dress}</small></p></div>
       <p class="abs st" data-at="1" style="left:860px;top:860px;width:940px;font:400 26px/1.4 var(--sans);opacity:.85;border-left:5px solid var(--rc);padding-left:20px">${r.fact}</p>
-      <aside class="notes">${r.name}: point to the region, name two or three rhythms, show the costume (how it is danced), play the clip (~15 s). Click once for the fact. (~50 s)</aside>
+      <aside class="notes">${r.name}: point to the region, name two or three rhythms, show the costume (how it is danced), then click once: the clip plays and the fact appears (~15 s of music). (~50 s)</aside>
     </section>`;
   }).join('');
   REGIONS.forEach(r => {
@@ -350,19 +350,66 @@ $$('.aud[data-audio]').forEach(a => {
   const k = a.dataset.audio, lab = M.audioLabel[k] || ['Listen', ''];
   a.innerHTML = `<div class="btn">${PLAY}<div class="eq"><i></i><i></i><i></i><i></i></div></div><div><p class="t">${lab[0]}</p><p class="s">${lab[1]}</p></div>`;
   const au = new Audio(); au.preload = 'auto'; au.src = M.audio[k] || '';
-  au.addEventListener('error', () => { a.classList.add('missing'); $('.s', a).textContent = 'add ' + (M.audio[k] || ''); });
+  // if the .mp3 is not there yet, try the same name as .ogg before showing "add …"
+  au.addEventListener('error', () => {
+    if (/\.mp3$/.test(au.src)) { au.src = au.src.replace(/\.mp3$/, '.ogg'); return; }
+    a.classList.add('missing'); $('.s', a).textContent = 'add ' + (M.audio[k] || '');
+  });
   au.addEventListener('ended', () => a.classList.remove('playing'));
   a._au = au;
-  a.addEventListener('click', e => {
-    e.stopPropagation();
+  a._play = () => {
     if (a.classList.contains('missing')) return;
-    if (!au.paused) { au.pause(); a.classList.remove('playing'); return; }
     stopAudio(); au.currentTime = 0;
     const p = au.play(); if (p) p.catch(() => a.classList.remove('playing'));
     a.classList.add('playing');
+  };
+  a.addEventListener('click', e => {
+    e.stopPropagation();
+    if (!au.paused) { au.pause(); a.classList.remove('playing'); return; }
+    a._play();
   });
 });
-function stopAudio() { $$('.aud').forEach(a => { if (a._au && !a._au.paused) a._au.pause(); a.classList.remove('playing'); }); }
+function stopAudio() {
+  $$('.aud').forEach(a => { if (a._au && !a._au.paused) a._au.pause(); a.classList.remove('playing'); });
+  $$('.song').forEach(c => { clearInterval(c._fade); clearTimeout(c._stop); if (c._au) c._au.pause(); c.classList.remove('playing'); });
+}
+// Intro music: plays while slide 1 is on screen, fades out when leaving it.
+const intro = new Audio(); intro.preload = 'auto'; intro.src = M.audio.intro || '';
+let introBlocked = false;
+function playIntro() {
+  clearInterval(intro._fade); intro.volume = 1;
+  try { intro.currentTime = 0; } catch (_) {}
+  const p = intro.play();
+  if (p) p.then(() => { introBlocked = false; }, e => { introBlocked = e && e.name === 'NotAllowedError'; });
+}
+function fadeIntro() {
+  clearInterval(intro._fade); introBlocked = false;
+  if (intro.paused) return;
+  intro._fade = setInterval(() => {
+    intro.volume = Math.max(0, intro.volume - 0.08);
+    if (intro.volume <= 0.01) { clearInterval(intro._fade); intro.pause(); }
+  }, 60);
+}
+// Playlist clips: play the pre-cut clip (at most `secs` seconds), fading out over the last second.
+$$('.song').forEach(c => {
+  const x = M.playlist[+c.dataset.song], au = new Audio(); au.preload = 'auto'; au.src = x.audio; c._au = au;
+  c.play = () => {
+    stopAudio(); au.volume = 1;
+    try { au.currentTime = x.start || 0; } catch (_) {}
+    const p = au.play(); if (p) p.catch(() => c.classList.remove('playing'));
+    c.classList.add('playing');
+    // play the whole pre-cut clip (capped at M.secs) and fade out over its last second
+    const secs = Math.min(M.secs || 10, isFinite(au.duration) && au.duration > 1 ? au.duration : Infinity);
+    c._stop = setTimeout(() => {
+      c._fade = setInterval(() => {
+        au.volume = Math.max(0, au.volume - 0.1);
+        if (au.volume <= 0.01) { clearInterval(c._fade); au.pause(); c.classList.remove('playing'); }
+      }, 100);
+    }, (secs - 1) * 1000);
+  };
+  au.addEventListener('ended', () => c.classList.remove('playing'));
+  c.addEventListener('click', e => { e.stopPropagation(); c.play(); });
+});
 
 /* ---------- engine ---------- */
 const slides = $$('#stage > section.slide');
@@ -376,6 +423,7 @@ function applySteps(s, n) {
 function go(i, n = 0) {
   i = Math.max(0, Math.min(slides.length - 1, i));
   if (i !== idx) stopAudio();
+  if (i === 0 && (i !== idx || intro.paused)) playIntro(); else if (i !== 0) fadeIntro();
   slides.forEach((s, j) => s.classList.toggle('active', j === i));
   idx = i; step = n; applySteps(slides[i], n);
   $('#bar').style.width = ((i + 1) / slides.length * 100) + '%';
@@ -384,7 +432,7 @@ function go(i, n = 0) {
   $('#notes').innerHTML = '<b>Notes · slide ' + (i + 1) + ':</b> ' + (nt ? nt.innerHTML : '');
   try { history.replaceState(null, '', '#' + (i + 1)); } catch (_) {}
 }
-function next() { const s = slides[idx]; if (step < maxStep(s)) { step++; applySteps(s, step); } else if (idx < slides.length - 1) go(idx + 1, 0); }
+function next() { if (idx === 0 && introBlocked) { playIntro(); return; } const s = slides[idx]; if (step < maxStep(s)) { step++; applySteps(s, step); const c = $(`.song[data-at="${step}"]`, s); if (c) c.play(); const a = $(`.aud[data-play-at="${step}"]`, s); if (a) a._play(); } else if (idx < slides.length - 1) go(idx + 1, 0); }
 function prev() { const s = slides[idx]; if (step > 0) { step--; applySteps(s, step); } else if (idx > 0) go(idx - 1, maxStep(slides[idx - 1])); }
 document.addEventListener('keydown', e => {
   if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].includes(e.key)) { e.preventDefault(); next(); }
@@ -402,5 +450,5 @@ document.addEventListener('touchend', e => { if (tx === null) return; const dx =
 function fit() { $('#stage').style.setProperty('--k', Math.min(innerWidth / 1920, innerHeight / 1080)); }
 addEventListener('resize', fit); fit();
 const start = parseInt(location.hash.slice(1)); go(isNaN(start) ? 0 : start - 1, 0);
-window.deck = { go, slides, maxStep };
+window.deck = { go, slides, maxStep, intro };
 })();

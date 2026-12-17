@@ -20,6 +20,7 @@
       <div style="flex:2;background:#FCD116"></div><div style="flex:1;background:#003893"></div><div style="flex:1;background:#CE1126"></div>
     </div>
     <p class="in" style="--i:4;margin-top:40px;font:600 36px/1.2 var(--sans);color:var(--paper)">Michael Heredia Pérez</p>
+    <p class="in body" style="--i:5;margin-top:8px">Student number: 2690063</p>
     <p class="in body" style="--i:5;margin-top:10px">Tongji University · 同济大学</p>
   </div>
   <aside class="notes">Greeting in Spanish and Chinese. “Today I won’t just play songs. I want to show you WHY Colombia has so many kinds of music: because of its mountains, coasts, rivers and peoples.” (~20 s)</aside>
@@ -27,27 +28,26 @@
 
 <!-- 2 · WHO AM I -->
 <section class="slide light" id="s-me">
-  <div class="abs" style="left:128px;top:150px;width:640px;height:780px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
-    <div class="ph sq rel pop" data-photo="manizales1" style="--i:0;width:310px;height:380px"><span class="lbl">Manizales 1<small>media/manizales-1.jpg</small></span></div>
-    <div class="ph sq rel pop" data-photo="manizales2" style="--i:1;width:310px;height:380px"><span class="lbl">Manizales 2<small>media/manizales-2.jpg</small></span></div>
-    <div class="ph sq rel pop" data-photo="manizales3" style="--i:2;width:310px;height:380px"><span class="lbl">Manizales 3<small>media/manizales-3.jpg</small></span></div>
-    <div class="ph sq rel pop" data-photo="manizales4" style="--i:3;width:310px;height:380px"><span class="lbl">Manizales 4<small>media/manizales-4.jpg</small></span></div>
+  <div class="abs" style="left:128px;top:128px;width:880px;height:824px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:16px">
+    <div class="ph sq rel pop" data-photo="manizales6" style="--i:0;grid-area:1/1/2/3;width:auto;height:auto"><span class="lbl">manizales6</span></div>
+    <div class="ph sq rel pop" data-photo="manizales1" style="--i:1;grid-area:1/3/2/4;width:auto;height:auto"><span class="lbl">manizales1</span></div>
+    <div class="ph sq rel pop" data-photo="manizales2" style="--i:2;grid-area:2/1/3/2;width:auto;height:auto"><span class="lbl">manizales2</span></div>
+    <div class="ph sq rel pop" data-photo="manizales5" style="--i:3;grid-area:2/2/3/4;width:auto;height:auto"><span class="lbl">manizales5</span></div>
+    <div class="ph sq rel pop" data-photo="manizales3" style="--i:4;grid-area:3/1/4/2;width:auto;height:auto"><span class="lbl">manizales3</span></div>
+    <div class="ph sq rel pop" data-photo="manizales4" style="--i:5;grid-area:3/2/4/3;width:auto;height:auto"><span class="lbl">manizales4</span></div>
+    <div class="ph sq rel pop" data-photo="manizales7" style="--i:6;grid-area:3/3/4/4;width:auto;height:auto"><span class="lbl">manizales7</span></div>
   </div>
-  <div class="abs" style="left:840px;top:150px;width:520px">
+  <p class="source" style="left:128px;width:880px">Night, volcano and downtown photos: Nicolás Ramírez (Instagram @jnramirezgiraldo)</p>
+  <div class="abs" style="left:1080px;top:150px;width:720px">
     <p class="eyebrow in" style="--i:1">Who am I</p>
     <h2 class="title in" style="--i:2;margin-top:24px">I’m Michael,<br>from <span class="hl">Manizales</span></h2>
-    <div style="margin-top:48px;display:flex;flex-direction:column;gap:30px">
-      <p class="body in" style="--i:3"><b>A city in the Andes</b>, about 2,150 m above sea level, with a snowy volcano on the horizon.</p>
-      <p class="body in" style="--i:4"><b>Coffee land:</b> part of the Coffee Cultural Landscape, a UNESCO World Heritage Site.</p>
-    </div>
   </div>
-  <svg class="abs map" id="meMap" style="left:1480px;top:90px;width:320px;height:368px" viewBox="0 0 1000 1150"></svg>
-  <div class="abs in" style="--i:5;left:1380px;top:500px;width:440px">
-    <svg id="miniMap" width="440" height="220" viewBox="0 0 600 300" aria-label="World map with a line from Shanghai to Manizales"></svg>
-    <p style="font:600 60px/1 var(--serif);color:var(--red);text-align:center;margin-top:26px" id="kmText">15,600 km</p>
-    <p class="small" style="margin-top:10px;text-align:center">from Shanghai to Manizales<br>in a straight line</p>
+  <div class="abs" style="left:1080px;top:520px;width:380px;display:flex;flex-direction:column;gap:34px">
+    <p class="body in" style="--i:3"><b>A city in the Andes</b>, at 2150 m</p>
+    <p class="body in" style="--i:4"><b>UNESCO</b> Coffee Cultural Landscape</p>
   </div>
-  <aside class="notes">Short intro: my city, Manizales: mountains, coffee, the Nevado del Ruiz volcano. Point at the line on the small world map: we are on opposite sides of the Pacific. (~30 s)</aside>
+  <svg class="abs map in" id="meMap" style="--i:5;left:1430px;top:370px;width:430px;height:494px" viewBox="0 0 1000 1150"></svg>
+  <aside class="notes">Short intro: my city, Manizales: a city in the mountains, coffee land, the Nevado del Ruiz volcano on the horizon. Point at the red dot on the map. (~30 s)</aside>
 </section>
 
 <!-- 3 · WHERE IS COLOMBIA -->
@@ -57,10 +57,10 @@
     <p class="eyebrow in" style="--i:0">First things first</p>
     <h2 class="title in" style="--i:1;margin-top:22px;font-size:80px">Where is Colombia?</h2>
   </div>
-  <div class="abs st" data-at="1" style="left:128px;top:520px;width:400px">
+  <div class="abs in" style="--i:2;left:128px;top:520px;width:400px">
     <p class="body">In the north-west corner of <b>South America</b>: the only country there with coasts on <b class="hl">both the Pacific and the Caribbean</b>.</p>
   </div>
-  <aside class="notes">Show the world first: many classmates have never placed Colombia on a map. Click once for the two-oceans fact. (~20 s)</aside>
+  <aside class="notes">Show the world first: many classmates have never placed Colombia on a map. Then the two-oceans fact. (~20 s)</aside>
 </section>
 
 <!-- 4 · HOW BIG -->
@@ -106,14 +106,10 @@
   <div class="abs" style="left:128px;top:130px;width:700px">
     <p class="eyebrow in" style="--i:0">Geography</p>
     <h2 class="title in" style="--i:1;margin-top:22px">Three Andes,<br>two oceans</h2>
-    <div style="margin-top:56px;display:flex;flex-direction:column;gap:34px">
-      <div class="st" data-at="1"><p class="body"><b style="color:#E9B98B">The Andes split into three ranges</b>: West, Central and East, with peaks over 5,000 m.</p></div>
-      <div class="st" data-at="2"><p class="body"><b style="color:#7FC4E8">Two great rivers</b>, the Magdalena and the Cauca, run north between them to the Caribbean.</p></div>
-      <div class="st" data-at="3"><p class="body"><b style="color:var(--gold)">Around them:</b> two coasts, the endless grasslands of the Llanos and the Amazon rainforest. Each place grew <i>isolated</i> and grew its own culture.</p></div>
-    </div>
   </div>
-  <p class="source" style="width:680px">Mountain ranges and rivers drawn approximately</p>
-  <aside class="notes">Click 1: the three cordilleras. Click 2: the two rivers, with their names. Click 3: lowlands. Key idea: mountains separated people for centuries, so each region developed its own music. (~45 s)</aside>
+  <div class="ph sq in" data-photo="relief" style="--i:2;left:128px;top:400px;width:556px;height:594px;border-radius:24px;border-width:5px;background-position:top center!important;background-size:100% auto!important"><span class="lbl">Relief map<small>media/relieve.jpg</small></span></div>
+  <p class="source" style="width:1664px">Left: Mapa Geológico de Colombia en Relieve 2020, Servicio Geológico Colombiano · Right: mountain ranges and rivers drawn approximately</p>
+  <aside class="notes">Point at the relief map: the three Andean ranges stand out in colour, the lowlands are flat. Click 1: the three cordilleras. Click 2: the two rivers, with their names. Click 3: the coasts, the Llanos and the Amazon. Key idea: mountains separated people for centuries, so each region developed its own music. (~45 s)</aside>
 </section>
 
 <!-- 6 · NATURAL REGIONS -->
@@ -131,7 +127,7 @@
 <section class="slide dark" id="s-post">
   <svg class="abs" id="postLines" style="left:0;top:0;width:1920px;height:1080px" viewBox="0 0 1920 1080"></svg>
   <svg class="abs map" id="postMap" style="left:620px;top:90px;width:680px;height:782px" viewBox="0 0 1000 1150"></svg>
-  <div class="abs" style="left:128px;top:56px;width:520px">
+  <div class="abs" style="left:1360px;top:56px;width:520px">
     <p class="eyebrow in" style="--i:0">Postcards</p>
     <h2 class="title in" style="--i:1;margin-top:18px;font-size:60px">Every climate<br>in one country</h2>
   </div>
@@ -173,8 +169,8 @@
 
 <!-- 10 · TIPLE -->
 <section class="slide light" id="s-tiple">
-  <div class="ph sq in" data-photo="tiple" style="--i:0;left:240px;top:128px;width:394px;height:824px;border-radius:32px"><span class="lbl">Photo of a tiple<small>media/inst-tiple.jpg</small></span></div>
-  <div class="abs" style="left:840px;top:128px;width:950px">
+  <div class="ph sq in" data-photo="tiple" style="--i:0;left:128px;top:300px;width:860px;height:483px;border-radius:32px"><span class="lbl">Photo of a tiple<small>media/inst-tiple.jpg</small></span></div>
+  <div class="abs" style="left:1060px;top:150px;width:740px">
     <p class="eyebrow in" style="--i:1">Our national instrument</p>
     <h2 class="title in" style="--i:2;margin-top:22px;font-size:120px">El tiple</h2>
     <p class="body in" style="--i:3;margin-top:34px">Born in the Andes from the Spanish guitar family. Small body, bright voice: the heart of the <b>bambuco</b> and the <b>pasillo</b>.</p>
@@ -227,7 +223,7 @@
   <div class="abs" style="left:128px;top:110px;width:780px">
     <p class="eyebrow in" style="--i:0">Bonus track · December</p>
     <h2 class="title in" style="--i:1;margin-top:22px;font-size:110px;line-height:.98">Música<br><span class="hl">decembrina</span></h2>
-    <p class="body in" style="--i:2;margin-top:34px;font-family:var(--serif);font-style:italic;font-size:38px">Not Christmas carols: old party music that we only play in December. When it comes on the radio, everybody says:<br><span style="white-space:nowrap">“¡Ya llegó diciembre!”</span></p>
+    <p class="body in" style="--i:2;margin-top:34px;font-family:var(--serif);font-style:italic;font-size:38px">“¡Desde septiembre se siente que viene diciembre!”</p>
     <p class="small in" style="--i:3;margin-top:44px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">The bands</p>
     <div id="decBands" class="chips in" style="--i:3;margin-top:14px"></div>
   </div>
@@ -242,6 +238,17 @@
     <div id="decPhotos" style="position:relative;margin-top:40px;height:650px"></div>
   </div>
   <aside class="notes">Last stop: December. In Colombia, Christmas does not only sound like carols. It sounds like old Caribbean party music: porros and cumbias that every radio station plays from the start of December until the New Year. Play the clip and ask: “What music sounds like the New Year in China?” (~45 s)</aside>
+</section>
+
+<!-- MY PLAYLIST -->
+<section class="slide dark" id="s-playlist">
+  <div class="abs" style="left:128px;top:80px;width:1664px">
+    <p class="eyebrow in" style="--i:0">Colombia today</p>
+    <h2 class="title in" style="--i:1;margin-top:18px;font-size:84px">My playlist</h2>
+    <p class="body in" style="--i:2;margin-top:12px;font-family:var(--serif);font-style:italic;font-size:34px">Eight songs I listen to. There are hundreds more.</p>
+  </div>
+  <div class="abs" id="playGrid" style="left:128px;top:340px;width:1664px;display:grid;grid-template-columns:repeat(4,1fr);gap:34px 40px"></div>
+  <aside class="notes">Each click shows the next song and plays 10 seconds of it. Click a cover to play it again. Say one line about each artist, or just let the music talk. (~1.5 min)</aside>
 </section>
 
 <!-- CLOSING -->

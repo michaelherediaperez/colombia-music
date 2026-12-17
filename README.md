@@ -51,10 +51,12 @@ npm run qr          # or: node make-qr.mjs https://your/other/url/
 
 | File | Author / source | License |
 |---|---|---|
+| `relieve.jpg` | Servicio Geológico Colombiano, *Mapa Geológico de Colombia en Relieve 2020* (sgc.gov.co) | Not checked — see source |
 | `manizales-1.jpg` | [nomadicniko.com](https://nomadicniko.com/colombia/manizales/what-to-do/) | Not checked — see source |
 | `manizales-2.jpg` | [colombia.co](https://colombia.co/en/western-colombian-andes/caldas/Manizales) | Not checked — see source |
 | `manizales-3.jpg` | [internationalliving.com](https://internationalliving.com/countries/colombia/manizales-colombia/) | Not checked — see source |
 | `manizales-4.jpg` | [manizales.gov.co](https://manizales.gov.co/atencion-ciudadania/informacion-general/) | Not checked — see source |
+| `manizales-5.jpg` … `manizales-7.jpg` | Nicolás Ramírez, [@jnramirezgiraldo](https://www.instagram.com/jnramirezgiraldo/) | Ask the photographer’s permission (credited on slide 2) |
 | `place-sierra-nevada.jpg` | [facebook.com](https://www.facebook.com/100063839224534/posts/sierra-nevada-de-santa-marta-el-coraz%C3%B3n-del-mundo-la-sierra-nevada-de-santa-mart/1449920493812578/) | Not checked — see source |
 | `place-san-andres.jpg` | [bytheseaguesthouse.com](https://bytheseaguesthouse.com/san-andres/san-andres-el-mar-de-los-7-colores-y-mucho-mas/) | Not checked — see source |
 | `place-pacific-coast.jpg` | [old.parquesnacionales.gov.co](https://old.parquesnacionales.gov.co/portal/es/inicia-temporada-de-avistamiento-de-ballenas-en-la-region-pacifico-de-colombia/) | Not checked — see source |
@@ -72,7 +74,7 @@ npm run qr          # or: node make-qr.mjs https://your/other/url/
 | `inst-guitar.jpg` | [guitarrasandalucia.com.co](https://www.guitarrasandalucia.com.co/producto/guitarra-clasica-de-la-casa-cedro/) | Not checked — see source |
 | `inst-clarinet.jpg` | [palaciodelamusica.com.uy](https://www.palaciodelamusica.com.uy/catalogo/clarinete-lincoln-jycl1301_JYCL1301_JYCL1301) | Not checked — see source |
 | `inst-accordion.jpg` | [radionacional.co](https://www.radionacional.co/cultura/tradiciones/historia-del-acordeon-en-la-guajira-vallenato-en-colombia) | Not checked — see source |
-| `inst-tiple.jpg` | [es.wikipedia.org](https://es.wikipedia.org/wiki/Tiple#/media/Archivo:Tiple.jpg) | Wikimedia — check the file page (usually CC BY-SA) |
+| `inst-tiple.jpg` | Frame from a [YouTube video](https://www.youtube.com/watch?v=jnSOERySch4) | Not checked — see source |
 | `inst-guacharaca.jpg` | [portalvallenato.net](https://portalvallenato.net/2013/07/29/la-historia-de-la-guacharaca/) | Not checked — see source |
 | `inst-arpa.jpg` | [oc.wikipedia.org](https://oc.wikipedia.org/wiki/Arpa_llanera) | Wikimedia — check the file page (usually CC BY-SA) |
 | `region-caribe.jpg` | [uncovercolombia.com](https://uncovercolombia.com/blog/mompox/) | Not checked — see source |
