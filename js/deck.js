@@ -21,8 +21,8 @@ const AX = {
   pacn: { c: '#3FBFAE', n: 'Northern Pacific' }, pacs: { c: '#1C8C9E', n: 'Southern Pacific' },
   anw: { c: '#D9A06B', n: 'Andean North-west' }, ance: { c: '#B9664A', n: 'Andean Centre-east' },
   anne: { c: '#E7C59A', n: 'Andean North-east' }, ancs: { c: '#8E3B46', n: 'Andean Centre-south' },
-  answ: { c: '#8D6AA8', n: 'Andean South-west' }, llan: { c: '#A6C25A', n: 'Llanos (plains)' },
-  amaz: { c: '#2F8550', n: 'Amazon & borders' }, insu: { c: '#4FB3E8', n: 'Islands' },
+  answ: { c: '#8D6AA8', n: 'Andean South-west' }, llan: { c: '#A6C25A', n: 'Llanos' },
+  amaz: { c: '#2F8550', n: 'Amazon & borders' }, insu: { c: '#4FB3E8', n: 'Insular' },
 };
 const PAC_SPLIT = ['76', '19', '52']; // only the coastal part of these departments is Pacific
 const INSET = [102, 148];            // San Andrés inside the map's inset box
@@ -75,13 +75,17 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
 {
   const w = D.world;
   let s = `<path d="${w.sphere}" fill="#16243B"/>`;
-  w.countries.forEach(c => { s += `<path d="${c.d}" fill="${c.n === 'Colombia' ? '#F4B41A' : '#2A3A5A'}" stroke="#0F1B2D" stroke-width="1"/>`; });
+  const fill = n => n === 'Colombia' ? '#F4B41A' : n === 'China' ? '#4A5F8A' : '#2A3A5A';
+  w.countries.forEach(c => { s += `<path d="${c.d}" fill="${fill(c.n)}" stroke="#0F1B2D" stroke-width="1"/>`; });
   s += `<circle class="pulse" cx="${w.col[0]}" cy="${w.col[1]}" r="10" fill="none" stroke="#F4B41A" stroke-width="5"/>`;
   $('#worldMap').innerHTML = s;
-  // label next to Colombia (map is drawn at 1440/1700 scale)
+  // labels (map is drawn at 1300/1700 scale). The map is centred on 150°E, so Colombia sits near
+  // the right edge: its label goes to the left, over the Pacific.
   const k = 1300 / 1700, lx = 580 + w.col[0] * k, ly = 190 + w.col[1] * k;
+  const cx = 580 + w.china[0] * k, cy = 190 + w.china[1] * k;
   $('#s-world').insertAdjacentHTML('beforeend',
-    `<div class="lbl-pill in" style="--i:2;left:${lx + 120}px;top:${ly - 50}px;font:700 30px/1 var(--sans);color:var(--gold);translate:0 0">Colombia</div>`);
+    `<div class="lbl-pill in" style="--i:2;left:${lx - 210}px;top:${ly - 50}px;font:700 30px/1 var(--sans);color:var(--gold);translate:0 0">Colombia</div>` +
+    `<div class="lbl-pill in" style="--i:2;left:${cx - 60}px;top:${cy - 20}px;font:600 24px/1 var(--sans);color:var(--paper);translate:0 0">中国 China</div>`);
 }
 
 /* 4 · how big: Europe, Africa, China */
@@ -133,7 +137,7 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
   lab(D.lab.andes, 'ANDES', '700 30px/1 var(--sans)', 1, '#E9B98B');
   lab(R.magdalena.label, 'Magdalena<br>River', '700 28px/1.1 var(--sans)', 2, '#BFE3F5');
   lab(R.cauca.label, 'Cauca<br>River', '700 28px/1.1 var(--sans)', 2, '#BFE3F5');
-  lab(D.lab.llanos, 'Plains', '600 32px/1 var(--sans)', 3, '#A6C25A');
+  lab(D.lab.llanos, 'Llanos', '600 32px/1 var(--sans)', 3, '#A6C25A');
   lab(D.lab.amazon, 'Amazon', '600 32px/1 var(--sans)', 3, '#5FBF7F');
   lab(D.lab.caribbean, 'Caribbean coast', '600 28px/1 var(--sans)', 3, 'var(--gold)');
   lab(D.lab.pacific, 'Pacific<br>coast', '600 26px/1.1 var(--sans)', 3, '#3FBFAE');
@@ -170,9 +174,9 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
     { k: 'cano', t: 'Caño Cristales', s: '“River of five colours”' },
     { k: 'amazon', p: 'leticia', t: 'Amazon rainforest', s: 'Leticia, where Colombia, Brazil and Peru meet' },
   ];
-  const RAD = 160;
+  const RAD = 200;
   let order = [], lines = '', html = '';
-  left.forEach((c, i) => order.push({ ...c, side: 'left', cx: 470, cy: 330 + i * 192 }));
+  left.forEach((c, i) => order.push({ ...c, side: 'left', cx: 470, cy: 345 + i * 202 }));
   right.forEach((c, i) => order.push({ ...c, side: 'right', cx: 1450, cy: 170 + i * 238 }));
   // click order: walk the map from north to south, alternating sides
   order.sort((a, b) => pin(a.p || a.k)[1] - pin(b.p || b.k)[1]);
@@ -208,7 +212,7 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
 /* 9 · three roots, with instrument pictures */
 {
   const roots = [
-    { n: 'Indigenous', c: '#E9A23B', t: 'Flutes like the <b>gaita</b> and the <b>quena</b>, maracas, rattles — and ritual songs for the land.',
+    { n: 'Indigenous', c: '#E9A23B', t: 'Flutes like the <b>gaita</b> and the <b>quena</b>, maracas, rattles and ritual songs for the land.',
       pics: [['gaita', 'Gaita'], ['quena', 'Quena'], ['maracas', 'Maracas']] },
     { n: 'African', c: '#D64933', t: 'Drums like the <b>tambor alegre</b> and <b>cununo</b>, the <b>marimba</b>, call-and-response singing.',
       pics: [['tamboralegre', 'Tambor alegre'], ['cununo', 'Cununo'], ['marimba', 'Marimba']] },
@@ -227,7 +231,7 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
     { k: 'guacharaca', n: 'Guacharaca', r: 'Caribbean', c: '#F6CF45', d: 'Ribbed cane scraped with a fork' },
     { k: 'marimba', n: 'Marimba', r: 'Pacific', c: '#3FBFAE', d: 'Palm-wood keys over bamboo tubes' },
     { k: 'cununo', n: 'Cununo', r: 'Pacific', c: '#3FBFAE', d: 'Hand drums played in pairs' },
-    { k: 'arpa', n: 'Arpa llanera', r: 'Llanos', c: '#A6C25A', d: 'The harp of the plains and joropo' },
+    { k: 'arpa', n: 'Arpa llanera', r: 'Llanos', c: '#A6C25A', d: 'The harp of the Llanos and joropo' },
   ];
   $('#instGrid').innerHTML = inst.map((x, i) => `<div class="pop" style="--i:${i + 2};text-align:center">
     ${ph(x.k, x.n, 'rel', `width:250px;height:250px;margin:0 auto;border-color:${x.c}`)}
@@ -246,35 +250,52 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
       <p style="font:500 26px/1.15 var(--sans);color:var(--paper)">${AX[k].n}</p></div>`));
 }
 
+/* 19 · música decembrina */
+{
+  const days = [['Dec 7', 'Velitas', 'Night of candles'], ['Dec 16 to 24', 'Novena', 'Prayers, carols, food'],
+    ['Dec 24', 'Nochebuena', 'Christmas Eve party'], ['Dec 31', 'Año Viejo', 'New Year’s Eve'], ['Jan 6', 'Reyes', 'Epiphany: the end']];
+  $('#decTimeline').innerHTML = days.map(([d, n, s]) => `<div style="text-align:center">
+    <div style="width:40px;height:40px;margin:0 auto;border-radius:50%;background:var(--red);border:6px solid var(--paper)"></div>
+    <p style="font:700 20px/1 var(--sans);color:var(--red);margin-top:12px;letter-spacing:.06em">${d.toUpperCase()}</p>
+    <p style="font:600 28px/1.1 var(--serif);margin-top:8px">${n}</p></div>`).join('');
+  // Three big photos in a triangle: two on top, one below in the middle. Names sit on the circles.
+  const D = 320, pics = [['dec-velitas', 'Velitas', 20, 0], ['dec-party', 'The party', 460, 0], ['dec-anoviejo', 'Año Viejo', 240, 310]];
+  $('#decPhotos').innerHTML = pics.map(([k, n, x, y], i) => `<div class="pop" style="--i:${i + 3};position:absolute;left:${x}px;top:${y}px;width:${D}px;height:${D}px">
+    ${ph(k, n, 'rel', `width:${D}px;height:${D}px;border-color:#fff8ec`)}
+    <p style="position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);white-space:nowrap;font:600 30px/1 var(--serif);background:var(--ink);color:var(--paper);padding:12px 24px;border-radius:999px">${n}</p></div>`).join('');
+  $('#decBands').innerHTML = ['Los Corraleros de Majagual', 'Rodolfo Aicardi', 'Los Hispanos', 'Lisandro Meza', 'Pastor López', 'Billo’s Caracas Boys']
+    .map(b => `<span class="chip" style="font-size:22px;padding:10px 18px">${b}</span>`).join('');
+}
+
 /* 13–18 · region spotlights */
 const REGIONS = [
   { id: 'caribe', axes: ['caro', 'care'], es: 'Región Caribe', name: 'Caribbean', theme: 'dark',
     tag: 'Where Indigenous flutes, African drums and Spanish verse first met.',
     rhythms: ['Cumbia', 'Porro', 'Fandango', 'Bullerengue', 'Mapalé', 'Champeta', 'Vallenato'],
     inst: ['Gaitas', 'Caña de millo', 'Tambor alegre', 'Maracas', 'Accordion', 'Caja vallenata', 'Guacharaca'],
-    dress: 'Pollera colorá', fact: 'Vallenato — accordion, caja and guacharaca — is UNESCO heritage in need of urgent safeguarding (2015).' },
+    dress: 'Pollera colorá', fact: 'Vallenato (accordion, caja and guacharaca) is UNESCO heritage in need of urgent safeguarding (2015).' },
   { id: 'pacifico', axes: ['pacn', 'pacs'], es: 'Región Pacífica', name: 'Pacific', theme: 'light',
     tag: 'Rainforest, rivers and the strongest African roots in the country.',
     rhythms: ['Currulao', 'Bunde', 'Juga', 'Berejú', 'Alabao', 'Chirimía', 'Abozao'],
     inst: ['Marimba de chonta', 'Cununos', 'Bombo', 'Guasá', 'Clarinet', 'Tambora'],
     dress: 'Currulao dancers', fact: 'The marimba music and chants of the South Pacific are UNESCO Intangible Cultural Heritage (2010, extended 2015).' },
   { id: 'andes', axes: ['anw', 'ance', 'anne', 'ancs', 'answ'], es: 'Región Andina', name: 'Andes', theme: 'dark',
-    tag: 'Five musical axes in the mountains — where most Colombians live.',
+    tag: 'Five musical axes in the mountains, where most Colombians live.',
     rhythms: ['Bambuco', 'Pasillo', 'Guabina', 'Torbellino', 'Sanjuanero', 'Rajaleña', 'Carranga', 'Sanjuanito'],
     inst: ['Tiple', 'Bandola', 'Guitar', 'Requinto', 'Chucho', 'Quena & zampoña'],
-    dress: 'Sanjuanero dress (Huila)', fact: 'Bambuco is often called Colombia’s national rhythm. In the south, near Ecuador, Andean flutes and the sanjuanito take over.' },
-  { id: 'llanos', axes: ['llan'], es: 'Llanos Orientales', name: 'Plains', theme: 'light',
-    tag: 'Cowboys, horses and a harp — music shared with Venezuela.',
+    dress: 'Bambuco', fact: 'Bambuco is often called Colombia’s national rhythm. In the south, near Ecuador, Andean flutes and the sanjuanito take over.' },
+  { id: 'llanos', axes: ['llan'], es: 'Orinoquía', name: 'Los Llanos', theme: 'light',
+    tag: 'Cowboys, horses and a harp: music shared with Venezuela.',
     rhythms: ['Joropo', 'Pasaje', 'Golpe', 'Contrapunteo'],
     inst: ['Arpa llanera', 'Cuatro', 'Maracas', 'Bandola llanera'],
-    dress: 'Joropo dancers', fact: 'The llano work songs — sung alone, to herd and milk cattle — are UNESCO heritage in need of urgent safeguarding (2017).' },
+    dress: 'Joropo dancers', fact: 'The llano work songs, sung alone to herd and milk cattle, are UNESCO heritage in need of urgent safeguarding (2017).' },
   { id: 'amazonia', axes: ['amaz'], es: 'Amazonía', name: 'Amazon', theme: 'dark',
     tag: 'Indigenous ritual music, mixed with sounds from Brazil and Peru.',
     rhythms: ['Ritual songs & dances', 'Cumbia amazónica', 'Forró', 'Samba'],
     inst: ['Flutes', 'Maguaré drums', 'Seed rattles', 'Guitar', 'Accordion'],
-    dress: 'Ceremonial dress', fact: 'In Leticia, three countries meet — Colombia, Brazil and Peru — and so do their rhythms.' },
-  { id: 'islas', axes: ['insu'], es: 'San Andrés y Providencia', name: 'Islands', theme: 'light',
-    tag: 'Closer to Central America than to Bogotá — Caribbean islands with English Creole roots.',
+    dress: 'Ceremonial dress', fact: 'In Leticia three countries meet: Colombia, Brazil and Peru. So do their rhythms.' },
+  { id: 'islas', axes: ['insu'], es: 'San Andrés y Providencia', name: 'Insular Region', size: 84, theme: 'light',
+    tag: 'Closer to Central America than to Bogotá: Caribbean islands with English Creole roots.',
     rhythms: ['Calypso', 'Mento', 'Schottische', 'Polka', 'Mazurka', 'Reggae'],
     inst: ['Mandolin', 'Guitar', 'Washtub bass', 'Jawbone (quijada)', 'Maracas'],
     dress: 'Raizal traditional dress', fact: 'The Raizal islanders speak an English-based Creole, and their music sounds more like Jamaica and Trinidad than mainland Colombia.' },
@@ -288,21 +309,21 @@ const REGIONS = [
       <div class="aud in abs" data-audio="${r.id}" style="--i:5;left:128px;top:880px;width:640px"></div>
       <div class="abs" style="left:860px;top:110px;width:640px">
         <p class="eyebrow in" style="--i:0;color:var(--rc)">${String(ri + 1).padStart(2, '0')} · ${r.es}</p>
-        <h2 class="title in" style="--i:1;margin-top:18px;font-size:100px">${r.name}</h2>
+        <h2 class="title in" style="--i:1;margin-top:18px;font-size:${r.size || 100}px;white-space:nowrap">${r.name}</h2>
         <p class="body in" style="--i:2;margin-top:18px;font-family:var(--serif);font-style:italic;font-size:34px">${r.tag}</p>
         <p class="small in" style="--i:3;margin-top:36px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Rhythms</p>
         <div class="chips in" style="--i:3;margin-top:14px">${r.rhythms.map(x => `<span class="chip" style="border-color:var(--rc)">${x}</span>`).join('')}</div>
         <p class="small in" style="--i:4;margin-top:30px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Instruments</p>
         <div class="chips in" style="--i:4;margin-top:14px">${r.inst.map(x => `<span class="chip">${x}</span>`).join('')}</div>
       </div>
-      <div class="abs pop" style="--i:3;left:1550px;top:100px;width:250px">
-        ${ph('region-' + r.id, 'landscape', 'rel', 'width:250px;height:250px')}
+      <div class="abs pop" style="--i:3;left:1530px;top:80px;width:310px">
+        ${ph('region-' + r.id, 'landscape', 'rel', 'width:310px;height:310px')}
         <p class="cap" style="color:${capColor}">The land</p></div>
-      <div class="abs pop" style="--i:4;left:1550px;top:440px;width:250px">
-        ${ph('dress-' + r.id, 'costume', 'rel', 'width:250px;height:250px;border-color:var(--rc)')}
+      <div class="abs pop" style="--i:4;left:1530px;top:470px;width:310px">
+        ${ph('dress-' + r.id, 'costume', 'rel', 'width:310px;height:310px;border-color:var(--rc)')}
         <p class="cap" style="color:${capColor}">The dance<small>${r.dress}</small></p></div>
       <p class="abs st" data-at="1" style="left:860px;top:860px;width:940px;font:400 26px/1.4 var(--sans);opacity:.85;border-left:5px solid var(--rc);padding-left:20px">${r.fact}</p>
-      <aside class="notes">${r.name}: point to the region, name 2–3 rhythms, show the costume (how it is danced), play the clip (~15 s). Click once for the fact. (~50 s)</aside>
+      <aside class="notes">${r.name}: point to the region, name two or three rhythms, show the costume (how it is danced), play the clip (~15 s). Click once for the fact. (~50 s)</aside>
     </section>`;
   }).join('');
   REGIONS.forEach(r => {

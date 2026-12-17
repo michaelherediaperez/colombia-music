@@ -64,7 +64,7 @@ svg.map path.dp{stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
 .ph.has .lbl{display:none}
 .ph.sq{border-radius:28px}
 .ph.rel{position:relative}
-.light .ph{background:#D9CFBB;border-color:#fff8ec}
+.light .ph{background-color:#D9CFBB;border-color:#fff8ec}
 .light .ph .lbl{color:#5A6478}.light .ph .lbl small{color:#7A8295}
 .cap{font:600 24px/1.2 var(--sans);text-align:center;margin-top:12px}
 .cap small{display:block;font-weight:400;font-size:20px;opacity:.7;margin-top:4px}

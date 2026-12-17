@@ -26,6 +26,8 @@ window.MEDIA = {
     'region-llanos': 'media/region-llanos.jpg', 'dress-llanos': 'media/dress-llanos.jpg',
     'region-amazonia': 'media/region-amazonia.jpg', 'dress-amazonia': 'media/dress-amazonia.jpg',
     'region-islas': 'media/region-islas.jpg', 'dress-islas': 'media/dress-islas.jpg',
+    // slide 19 — música decembrina
+    'dec-velitas': 'media/dec-velitas.jpg', 'dec-party': 'media/dec-party.jpg', 'dec-anoviejo': 'media/dec-anoviejo.jpg',
   },
   audio: {
     tiple: 'media/sound-tiple.mp3',
@@ -33,6 +35,7 @@ window.MEDIA = {
     marimba: 'media/sound-marimba.mp3', cununo: 'media/sound-cununo.mp3', arpa: 'media/sound-arpa.mp3',
     caribe: 'media/music-caribe.mp3', pacifico: 'media/music-pacifico.mp3', andes: 'media/music-andes.mp3',
     llanos: 'media/music-llanos.mp3', amazonia: 'media/music-amazonia.mp3', islas: 'media/music-islas.mp3',
+    decembrina: 'media/music-decembrina.mp3',
   },
   // Button labels: [title, subtitle]. Put the song names in the subtitles.
   audioLabel: {
@@ -40,5 +43,6 @@ window.MEDIA = {
     accordion: ['Listen', ''], guacharaca: ['Listen', ''], marimba: ['Listen', ''], cununo: ['Listen', ''], arpa: ['Listen', ''],
     caribe: ['Listen: cumbia', '[song name]'], pacifico: ['Listen: currulao', '[song name]'], andes: ['Listen: bambuco', '[song name]'],
     llanos: ['Listen: joropo', '[song name]'], amazonia: ['Listen: Amazon', '[song name]'], islas: ['Listen: calypso', '[song name]'],
+    decembrina: ['Listen: música decembrina', '[song name]'],
   },
 };
