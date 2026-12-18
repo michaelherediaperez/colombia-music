@@ -83,7 +83,7 @@ npm run qr          # or: node make-qr.mjs https://your/other/url/
 | `dress-caribe.jpg` | [elmeridiano.co](https://elmeridiano.co/sucre/dia-7/la-pollera-colora-la-herencia-de-un-since-amante-del-folclor-voxzuw) | Not checked — see source |
 | `region-pacifico.jpg` | [tomplanmytrip.com](https://www.tomplanmytrip.com/es/blog-colombia/destinos/costa-pacifica/viajar-nuqui/) | Not checked — see source |
 | `dress-pacifico.jpg` | [enciclopediacultural.com](https://enciclopediacultural.com/wp-content/uploads/2020/03/Currulao-2048x1363.jpg) | Not checked — see source |
-| `region-andes.jpg` | [spanishincolombia.caroycuervo.gov.co](https://spanishincolombia.caroycuervo.gov.co/regiones/region-andina/#gsc.tab=0) | Not checked — see source |
+| `region-andes.jpg` | [visitmycolombia.com](https://visitmycolombia.com/es/mejores-alojamientos-en-colombia/andes-colombianos/) | Not checked — see source |
 | `dress-andes.jpg` | [corposanpedro.org](https://corposanpedro.org/el-bambuco-tradicional-y-la-musica-campesina-mas-vivas-que-nunca/) | Not checked — see source |
 | `region-llanos.jpg` | [tomplanmytrip.com](https://www.tomplanmytrip.com/travel-to-colombia/destinations-in-colombia/llanos-orientales/) | Not checked — see source |
 | `dress-llanos.jpg` | [musicallanera.net](https://www.musicallanera.net/noticias/el-joropo-origen-y-caracteristicas/) | Not checked — see source |
