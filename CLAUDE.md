@@ -28,9 +28,9 @@ tools/            node scripts: npm install, npm run maps, npm run qr
 ```
 
 Engine conventions (js/deck.js):
-- Canvas is fixed 1920×1080, scaled to fit. Keys: →/Space next, ← back, F fullscreen, N speaker notes. URL hash `#n` = slide n.
+- Canvas is fixed 1920×1080, scaled to fit. Keys: →/Space next, ← back, F fullscreen. URL hash `#n` = slide n.
 - Click steps: any element with `data-at="k"` gets class `.on` at step k; `data-until="k"` hides it from step k. `.st` = animates in on its step; `.in` / `.pop` = animate on slide arrival with `--i` stagger.
-- Speaker notes: `<aside class="notes">` inside each section (include rough timings).
+- No speaker notes in the slides (Michael removed them on purpose and keeps his own notes outside the repo). Do not add them back.
 - Photos: `.ph[data-photo=key]` shows a placeholder until `MEDIA.photo[key]` loads (background-image, `cover`, centred; light slides must set only `background-color`, or the crop resets). Audio: `.aud[data-audio=key]` button; shows “add media/…” if the file is missing.
 - Colombia maps come from DANE department borders (tools/data/dptos.geojson), Mercator-fitted to a 1000×1150 viewBox. All places/peoples are given as lon/lat in tools/build-maps.mjs and checked against the department they must fall in (warnings printed). Size comparisons use azimuthal equal-area projections at the same scale (true size).
 - Typography: Fraunces (headings) + DM Sans (text), local woff2 in fonts/. Palette: ink #0F1B2D, paper #F5EFE3, gold #F4B41A, red #D64933; region/axis colours are in deck.js (NAT, AX).

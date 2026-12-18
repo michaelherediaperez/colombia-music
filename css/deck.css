@@ -13,7 +13,6 @@ html,body{margin:0;height:100%;background:#070D18;overflow:hidden;font-family:va
 .slide.active{opacity:1;visibility:visible;transition:opacity .55s ease}
 .dark{background:var(--ink);color:var(--paper)}
 .light{background:var(--paper)}
-.notes{display:none}
 h1,h2,h3,p{margin:0}
 .eyebrow{font:600 26px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
 .dark .eyebrow{color:var(--gold)}
@@ -115,6 +114,4 @@ svg.map path.dp{stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
 /* UI */
 #bar{position:fixed;left:0;bottom:0;height:5px;background:var(--gold);transition:width .5s;z-index:9}
 #count{position:fixed;right:18px;bottom:14px;font:500 14px var(--sans);color:#8E9AB0;z-index:9;opacity:.7}
-#notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:rgba(7,13,24,.95);color:#E8ECF3;font:400 18px/1.5 var(--sans);padding:18px 26px 26px;display:none;z-index:10;border-top:2px solid var(--gold)}
-#notes b{color:var(--gold)}
 #help{position:fixed;left:18px;bottom:14px;font:400 13px var(--sans);color:#5F6B82;z-index:9}

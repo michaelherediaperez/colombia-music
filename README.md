@@ -14,7 +14,6 @@ Open `index.html` in a browser (it also works offline, straight from the folder)
 | → / Space / click | next step or slide |
 | ← / click on the left quarter | back |
 | F | full screen |
-| N | speaker notes with timings |
 
 ## Structure
 

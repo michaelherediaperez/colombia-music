@@ -318,7 +318,6 @@ const REGIONS = [
         ${ph('dress-' + r.id, 'costume', 'rel', `width:${C}px;height:${C}px;border-color:var(--rc)`)}${pill('The dance', r.dress)}</div>
       <svg class="abs map" id="m-${r.id}" style="left:1480px;top:60px;width:390px;height:449px" viewBox="0 0 1000 1150"></svg>
       <p class="abs st" data-at="1" style="left:1490px;bottom:60px;width:380px;font:400 24px/1.4 var(--sans);opacity:.85;border-left:5px solid var(--rc);padding-left:18px">${r.fact}</p>
-      <aside class="notes">${r.name}: point to the photos (the land, the dance), name two or three rhythms, then click once: the clip plays and the fact appears. (~50 s)</aside>
     </section>`;
   }).join('');
   REGIONS.forEach(r => {
@@ -440,8 +439,6 @@ function go(i, n = 0) {
   idx = i; step = n; applySteps(slides[i], n);
   $('#bar').style.width = ((i + 1) / slides.length * 100) + '%';
   $('#count').textContent = (i + 1) + ' / ' + slides.length;
-  const nt = $('aside.notes', slides[i]);
-  $('#notes').innerHTML = '<b>Notes · slide ' + (i + 1) + ':</b> ' + (nt ? nt.innerHTML : '');
   try { history.replaceState(null, '', '#' + (i + 1)); } catch (_) {}
 }
 function next() { if (idx === 0 && introBlocked) { playIntro(); return; } const s = slides[idx]; if (step < maxStep(s)) { step++; applySteps(s, step); const c = $(`.song[data-at="${step}"]`, s); if (c) c.play(); const a = $(`.aud[data-play-at="${step}"]`, s); if (a) a._play(); } else if (idx < slides.length - 1) go(idx + 1, 0); }
@@ -452,10 +449,9 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'f' || e.key === 'F') {
     try { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); if (p) p.catch(() => {}); } catch (_) {}
   }
-  else if (e.key === 'n' || e.key === 'N') { const n = $('#notes'); n.style.display = n.style.display === 'block' ? 'none' : 'block'; }
   else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
 });
-document.addEventListener('click', e => { if (e.target.closest('#notes, a')) return; (e.clientX < innerWidth * 0.25) ? prev() : next(); });
+document.addEventListener('click', e => { if (e.target.closest('a')) return; (e.clientX < innerWidth * 0.25) ? prev() : next(); });
 let tx = null;
 document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
 document.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) (dx < 0 ? next : prev)(); tx = null; });
