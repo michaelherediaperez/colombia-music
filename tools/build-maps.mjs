@@ -121,10 +121,14 @@ const col = byName('Colombia');
 const area = f => Math.round(d3.geoArea(f) * R_EARTH * R_EARTH);
 const cc = d3.geoCentroid(col);
 
-// World map for "where is Colombia": Equal Earth centred on 150°E, like standard Chinese world maps
-// (China near the middle, the Pacific in the centre, the Americas on the right).
-const WW = 1700, WH = 830;
-const worldProj = d3.geoEqualEarth().rotate([-150, 0]).fitExtent([[0, 0], [WW, WH]], { type: 'Sphere' });
+// World map for "where is Colombia": Miller cylindrical centred on 150°E, like the rectangular world maps
+// used in China (China near the middle, the Pacific in the centre, the Americas on the right).
+// Cut at 84°N and 57°S (no Antarctica); the height follows from the projection.
+const millerRaw = (l, p) => [l, 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * p))];
+const MY = d => millerRaw(0, d * Math.PI / 180)[1];
+const WW = 1700, wScale = WW / (2 * Math.PI), WH = Math.round(wScale * (MY(84) - MY(-57)));
+const worldProj = d3.geoProjection(millerRaw).rotate([-150, 0]).scale(wScale).translate([WW / 2, wScale * MY(84)])
+  .clipExtent([[0, 0], [WW, WH]]);
 const worldGen = d3.geoPath(worldProj);
 const worldOut = countries110.filter(f => f.properties.name !== 'Antarctica').map(f => ({ n: f.properties.name, d: pathStr(worldGen, f, 0) }));
 const worldSphere = pathStr(worldGen, { type: 'Sphere' });

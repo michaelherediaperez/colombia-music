@@ -74,6 +74,9 @@ npm run qr          # or: node make-qr.mjs https://your/other/url/
 | `inst-guitar.jpg` | [guitarrasandalucia.com.co](https://www.guitarrasandalucia.com.co/producto/guitarra-clasica-de-la-casa-cedro/) | Not checked — see source |
 | `inst-clarinet.jpg` | [palaciodelamusica.com.uy](https://www.palaciodelamusica.com.uy/catalogo/clarinete-lincoln-jycl1301_JYCL1301_JYCL1301) | Not checked — see source |
 | `inst-accordion.jpg` | [radionacional.co](https://www.radionacional.co/cultura/tradiciones/historia-del-acordeon-en-la-guajira-vallenato-en-colombia) | Not checked — see source |
+| `inst-accordion-plain.jpg` | [hohner.de](https://hohner.de/en/instruments/accordions/diatonic/musica-tipica/el-rey-del-vallenato) | Not checked — see source |
+| `inst-cununo-plain.jpg` | [colecciones.banrepcultural.org](https://colecciones.banrepcultural.org/es/documento/cununo-tipo-de-objeto-fisico/63a069025d96b8790f266a08) | Not checked — see source |
+| `inst-marimba-plain.jpg` | [forestalmaderero.com](https://www.forestalmaderero.com/wp-content/uploads/2018/04/Marimba-madera-de-palma-y-bambu.jpg) | Not checked — see source |
 | `inst-tiple.jpg` | Frame from a [YouTube video](https://www.youtube.com/watch?v=jnSOERySch4) | Not checked — see source |
 | `inst-guacharaca.jpg` | [portalvallenato.net](https://portalvallenato.net/2013/07/29/la-historia-de-la-guacharaca/) | Not checked — see source |
 | `inst-arpa.jpg` | [oc.wikipedia.org](https://oc.wikipedia.org/wiki/Arpa_llanera) | Wikimedia — check the file page (usually CC BY-SA) |

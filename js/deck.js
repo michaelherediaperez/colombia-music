@@ -76,7 +76,7 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
   const cx = 580 + w.china[0] * k, cy = 190 + w.china[1] * k;
   $('#s-world').insertAdjacentHTML('beforeend',
     `<div class="lbl-pill in" style="--i:2;left:${lx - 210}px;top:${ly - 50}px;font:700 30px/1 var(--sans);color:var(--gold);translate:0 0">Colombia</div>` +
-    `<div class="lbl-pill in" style="--i:2;left:${cx - 60}px;top:${cy - 20}px;font:600 24px/1 var(--sans);color:var(--paper);translate:0 0">中国 China</div>`);
+    `<div class="lbl-pill in" style="--i:2;left:${cx - 30}px;top:${cy - 22}px;font:600 30px/1 var(--sans);color:var(--paper);translate:0 0">中国</div>`);
 }
 
 /* 4 · how big: Europe, Africa, China */
@@ -125,13 +125,8 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
     `<div class="lbl-pill st" data-at="${at}" style="left:${pt[0] * s}px;top:${pt[1] * s}px;font:${font};color:${color};text-align:center">${txt}</div>`);
   lab(D.lab.pacOcean, 'Pacific<br>Ocean', 'italic 500 28px/1.2 var(--sans)', 0, '#6E8BC0');
   lab(D.lab.carSea, 'Caribbean Sea', 'italic 500 28px/1.2 var(--sans)', 0, '#6E8BC0');
-  lab(D.lab.andes, 'ANDES', '700 30px/1 var(--sans)', 1, '#E9B98B');
   lab(R.magdalena.label, 'Magdalena<br>River', '700 28px/1.1 var(--sans)', 2, '#BFE3F5');
   lab(R.cauca.label, 'Cauca<br>River', '700 28px/1.1 var(--sans)', 2, '#BFE3F5');
-  lab(D.lab.llanos, 'Llanos', '600 32px/1 var(--sans)', 3, '#A6C25A');
-  lab(D.lab.amazon, 'Amazon', '600 32px/1 var(--sans)', 3, '#5FBF7F');
-  lab(D.lab.caribbean, 'Caribbean coast', '600 28px/1 var(--sans)', 3, 'var(--gold)');
-  lab(D.lab.pacific, 'Pacific<br>coast', '600 26px/1.1 var(--sans)', 3, '#3FBFAE');
 }
 
 /* 6 · natural regions */
@@ -173,11 +168,11 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
   order.forEach((c, i) => {
     const [px, py] = pin(c.p || c.k), R = c.r;
     const edgeX = c.side === 'left' ? c.cx + R / 2 : c.cx - R / 2;
-    lines += `<g class="st fade" data-at="${i + 1}"><line x1="${px}" y1="${py}" x2="${edgeX}" y2="${c.cy}" stroke="#F4B41A" stroke-width="2.5" stroke-dasharray="6 6"/><circle cx="${px}" cy="${py}" r="9" fill="#F4B41A" stroke="#0F1B2D" stroke-width="3"/></g>`;
+    lines += `<g class="st fade on" style="transition-delay:${0.3 + i * 0.12}s"><line x1="${px}" y1="${py}" x2="${edgeX}" y2="${c.cy}" stroke="#F4B41A" stroke-width="2.5" stroke-dasharray="6 6"/><circle cx="${px}" cy="${py}" r="9" fill="#F4B41A" stroke="#0F1B2D" stroke-width="3"/></g>`;
     const circle = ph(c.k, 'photo', 'rel', `width:${R}px;height:${R}px;border-width:5px;flex:none`);
     const tx = `<div class="tx"><b>${c.t}</b><span>${c.s}</span></div>`;
     const left0 = c.side === 'left' ? c.cx - R / 2 - 22 - 260 : c.cx - R / 2;
-    html += `<div class="pc st ${c.side}" data-at="${i + 1}" style="left:${left0}px;top:${c.cy - R / 2}px;--dx:${px - c.cx}px;--dy:${py - c.cy}px">${c.side === 'left' ? tx + circle : circle + tx}</div>`;
+    html += `<div class="pc st on ${c.side}" style="transition-delay:${0.3 + i * 0.12}s;left:${left0}px;top:${c.cy - R / 2}px;--dx:${px - c.cx}px;--dy:${py - c.cy}px">${c.side === 'left' ? tx + circle : circle + tx}</div>`;
   });
   $('#postLines').innerHTML = lines;
   $('#postcards').innerHTML = html;
@@ -205,11 +200,11 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
     { n: 'Indigenous', c: '#E9A23B', t: 'Flutes like the <b>gaita</b> and the <b>quena</b>, maracas, rattles and ritual songs for the land.',
       pics: [['gaita', 'Gaita'], ['quena', 'Quena'], ['maracas', 'Maracas']] },
     { n: 'African', c: '#D64933', t: 'Drums like the <b>tambor alegre</b> and <b>cununo</b>, the <b>marimba</b>, call-and-response singing.',
-      pics: [['tamboralegre', 'Tambor alegre'], ['cununo', 'Cununo'], ['marimba', 'Marimba']] },
+      pics: [['tamboralegre', 'Tambor alegre'], ['cununo-plain', 'Cununo'], ['marimba-plain', 'Marimba']] },
     { n: 'European', c: '#4F86D9', t: 'The <b>guitar</b> and string family, sung verses (coplas, décimas), brass bands and later the <b>accordion</b>.',
-      pics: [['guitar', 'Guitar'], ['clarinet', 'Clarinet'], ['accordion', 'Accordion']] },
+      pics: [['guitar', 'Guitar'], ['clarinet', 'Clarinet'], ['accordion-plain', 'Accordion']] },
   ];
-  $('#rootsGrid').innerHTML = roots.map((r, i) => `<div class="pop root" style="--i:${i + 2};--c:${r.c}">
+  $('#rootsGrid').innerHTML = roots.map((r, i) => `<div class="st root" data-at="${i + 1}" style="--c:${r.c}">
     <div class="rc">${r.n}</div><p class="body" style="min-height:135px">${r.t}</p>
     <div class="pics">${r.pics.map(([k, cap]) => `<div>${ph(k, cap, 'rel', 'width:150px;height:150px;border-width:4px')}<p class="cap" style="font-size:21px;color:var(--paper)">${cap}</p></div>`).join('')}</div></div>`).join('');
 }
@@ -223,12 +218,12 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
     { k: 'cununo', n: 'Cununo', r: 'Pacific', c: '#3FBFAE', d: 'Hand drums played in pairs' },
     { k: 'arpa', n: 'Arpa llanera', r: 'Llanos', c: '#A6C25A', d: 'The harp of the Llanos and joropo' },
   ];
-  $('#instGrid').innerHTML = inst.map((x, i) => `<div class="pop" style="--i:${i + 2};text-align:center">
-    ${ph(x.k, x.n, 'rel', `width:250px;height:250px;margin:0 auto;border-color:${x.c}`)}
+  $('#instGrid').innerHTML = inst.map((x, i) => `<div class="st" data-at="${i + 1}" style="text-align:center">
+    ${ph(x.k, x.n, 'rel', `width:300px;height:300px;margin:0 auto;border-color:${x.c}`)}
     <h3 style="font:600 40px/1.1 var(--serif);margin-top:26px">${x.n}</h3>
     <p style="font:700 20px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:${x.c};margin-top:12px">${x.r}</p>
     <p class="small" style="margin-top:12px;min-height:68px">${x.d}</p>
-    <div class="aud sm" data-audio="${x.k}" style="margin-top:14px"></div></div>`).join('');
+    <div class="aud sm" data-audio="${x.k}" data-play-at="${i + 1}" style="margin-top:14px"></div></div>`).join('');
 }
 
 /* 12 · twelve axes */
@@ -253,7 +248,7 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
 /* 19 · música decembrina */
 {
   const days = [['Dec 7', 'Velitas', 'Night of candles'], ['Dec 16 to 24', 'Novena', 'Prayers, carols, food'],
-    ['Dec 24', 'Nochebuena', 'Christmas Eve party'], ['Dec 31', 'Año Viejo', 'New Year’s Eve'], ['Jan 6', 'Reyes', 'Epiphany: the end']];
+    ['Dec 24', 'Nochebuena', 'Christmas Eve party'], ['Dec 31', 'Año Viejo', 'New Year’s Eve']];
   $('#decTimeline').innerHTML = days.map(([d, n, s]) => `<div style="text-align:center">
     <div style="width:40px;height:40px;margin:0 auto;border-radius:50%;background:var(--red);border:6px solid var(--paper)"></div>
     <p style="font:700 20px/1 var(--sans);color:var(--red);margin-top:12px;letter-spacing:.06em">${d.toUpperCase()}</p>
@@ -294,36 +289,36 @@ const REGIONS = [
     rhythms: ['Ritual songs & dances', 'Cumbia amazónica', 'Forró', 'Samba'],
     inst: ['Flutes', 'Maguaré drums', 'Seed rattles', 'Guitar', 'Accordion'],
     dress: 'Ceremonial dress', fact: 'In Leticia three countries meet: Colombia, Brazil and Peru. So do their rhythms.' },
-  { id: 'islas', axes: ['insu'], es: 'San Andrés y Providencia', name: 'Insular Region', size: 84, theme: 'light',
+  { id: 'islas', axes: ['insu'], es: 'San Andrés y Providencia', name: 'Insular Region', size: 76, theme: 'light',
     tag: 'Closer to Central America than to Bogotá: Caribbean islands with English Creole roots.',
     rhythms: ['Calypso', 'Mento', 'Schottische', 'Polka', 'Mazurka', 'Reggae'],
     inst: ['Mandolin', 'Guitar', 'Washtub bass', 'Jawbone (quijada)', 'Maracas'],
     dress: 'Raizal traditional dress', fact: 'The Raizal islanders speak an English-based Creole, and their music sounds more like Jamaica and Trinidad than mainland Colombia.' },
 ];
 {
+  // Big photos in the centre, text stacked on the left, small map top right, fact bottom right.
+  const C = 430;
   $('#spots').outerHTML = REGIONS.map((r, ri) => {
     const rc = AX[r.axes[0]].c;
-    const capColor = r.theme === 'dark' ? 'var(--paper)' : 'var(--ink)';
+    const pill = (txt, sub) => `<p style="position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);white-space:nowrap;text-align:center;font:600 30px/1.1 var(--serif);background:var(--ink);color:var(--paper);padding:12px 26px;border-radius:999px;border:3px solid ${rc}">${txt}${sub ? `<small style="display:block;font:500 20px/1.2 var(--sans);color:#C9D3E6;margin-top:4px">${sub}</small>` : ''}</p>`;
     return `<section class="slide ${r.theme} spot" id="s-${r.id}" style="--rc:${rc}">
-      <svg class="abs map" id="m-${r.id}" style="left:110px;top:110px;width:640px;height:736px" viewBox="0 0 1000 1150"></svg>
-      <div class="aud in abs" data-audio="${r.id}" data-play-at="1" style="--i:5;left:128px;top:880px;width:640px"></div>
-      <div class="abs" style="left:860px;top:110px;width:640px">
+      <div class="abs" style="left:128px;top:90px;width:560px">
         <p class="eyebrow in" style="--i:0;color:var(--rc)">${String(ri + 1).padStart(2, '0')} · ${r.es}</p>
         <h2 class="title in" style="--i:1;margin-top:18px;font-size:${r.size || 100}px;white-space:nowrap">${r.name}</h2>
-        <p class="body in" style="--i:2;margin-top:18px;font-family:var(--serif);font-style:italic;font-size:34px">${r.tag}</p>
-        <p class="small in" style="--i:3;margin-top:36px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Rhythms</p>
-        <div class="chips in" style="--i:3;margin-top:14px">${r.rhythms.map(x => `<span class="chip" style="border-color:var(--rc)">${x}</span>`).join('')}</div>
-        <p class="small in" style="--i:4;margin-top:30px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Instruments</p>
-        <div class="chips in" style="--i:4;margin-top:14px">${r.inst.map(x => `<span class="chip">${x}</span>`).join('')}</div>
+        <p class="body in" style="--i:2;margin-top:16px;font-family:var(--serif);font-style:italic;font-size:30px">${r.tag}</p>
+        <p class="small in" style="--i:3;margin-top:34px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Rhythms</p>
+        <div class="chips in" style="--i:3;margin-top:12px">${r.rhythms.map(x => `<span class="chip" style="border-color:var(--rc)">${x}</span>`).join('')}</div>
+        <p class="small in" style="--i:4;margin-top:28px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">Instruments</p>
+        <div class="chips in" style="--i:4;margin-top:12px">${r.inst.map(x => `<span class="chip">${x}</span>`).join('')}</div>
       </div>
-      <div class="abs pop" style="--i:3;left:1530px;top:80px;width:310px">
-        ${ph('region-' + r.id, 'landscape', 'rel', 'width:310px;height:310px')}
-        <p class="cap" style="color:${capColor}">The land</p></div>
-      <div class="abs pop" style="--i:4;left:1530px;top:470px;width:310px">
-        ${ph('dress-' + r.id, 'costume', 'rel', 'width:310px;height:310px;border-color:var(--rc)')}
-        <p class="cap" style="color:${capColor}">The dance<small>${r.dress}</small></p></div>
-      <p class="abs st" data-at="1" style="left:860px;top:860px;width:940px;font:400 26px/1.4 var(--sans);opacity:.85;border-left:5px solid var(--rc);padding-left:20px">${r.fact}</p>
-      <aside class="notes">${r.name}: point to the region, name two or three rhythms, show the costume (how it is danced), then click once: the clip plays and the fact appears (~15 s of music). (~50 s)</aside>
+      <div class="aud in abs" data-audio="${r.id}" data-play-at="1" style="--i:5;left:128px;top:900px;width:560px"></div>
+      <div class="abs pop" style="--i:2;left:730px;top:70px;width:${C}px;height:${C}px">
+        ${ph('region-' + r.id, 'landscape', 'rel', `width:${C}px;height:${C}px`)}${pill('The land')}</div>
+      <div class="abs pop" style="--i:3;left:1010px;top:540px;width:${C}px;height:${C}px">
+        ${ph('dress-' + r.id, 'costume', 'rel', `width:${C}px;height:${C}px;border-color:var(--rc)`)}${pill('The dance', r.dress)}</div>
+      <svg class="abs map" id="m-${r.id}" style="left:1480px;top:60px;width:390px;height:449px" viewBox="0 0 1000 1150"></svg>
+      <p class="abs st" data-at="1" style="left:1490px;bottom:60px;width:380px;font:400 24px/1.4 var(--sans);opacity:.85;border-left:5px solid var(--rc);padding-left:18px">${r.fact}</p>
+      <aside class="notes">${r.name}: point to the photos (the land, the dance), name two or three rhythms, then click once: the clip plays and the fact appears. (~50 s)</aside>
     </section>`;
   }).join('');
   REGIONS.forEach(r => {
@@ -390,6 +385,21 @@ function fadeIntro() {
     if (intro.volume <= 0.01) { clearInterval(intro._fade); intro.pause(); }
   }, 60);
 }
+// Outro music: starts when the last slide comes on, fades out if you go back.
+const outro = new Audio(); outro.preload = 'auto'; outro.src = M.audio.outro || '';
+function playOutro() {
+  clearInterval(outro._fade); outro.volume = 1;
+  try { outro.currentTime = 0; } catch (_) {}
+  const p = outro.play(); if (p) p.catch(() => {});
+}
+function fadeOutro() {
+  clearInterval(outro._fade);
+  if (outro.paused) return;
+  outro._fade = setInterval(() => {
+    outro.volume = Math.max(0, outro.volume - 0.08);
+    if (outro.volume <= 0.01) { clearInterval(outro._fade); outro.pause(); }
+  }, 60);
+}
 // Playlist clips: play the pre-cut clip (at most `secs` seconds), fading out over the last second.
 $$('.song').forEach(c => {
   const x = M.playlist[+c.dataset.song], au = new Audio(); au.preload = 'auto'; au.src = x.audio; c._au = au;
@@ -414,7 +424,7 @@ $$('.song').forEach(c => {
 /* ---------- engine ---------- */
 const slides = $$('#stage > section.slide');
 let idx = 0, step = 0;
-const maxStep = s => Math.max(0, ...$$('[data-at]', s).map(e => +e.dataset.at));
+const maxStep = s => Math.max(0, ...$$('[data-at]', s).map(e => +e.dataset.at), ...$$('[data-play-at]', s).map(e => +e.dataset.playAt));
 function applySteps(s, n) {
   s.dataset.s = n;
   $$('[data-at]', s).forEach(e => e.classList.toggle('on', n >= +e.dataset.at));
@@ -424,6 +434,8 @@ function go(i, n = 0) {
   i = Math.max(0, Math.min(slides.length - 1, i));
   if (i !== idx) stopAudio();
   if (i === 0 && (i !== idx || intro.paused)) playIntro(); else if (i !== 0) fadeIntro();
+  const last = slides.length - 1;
+  if (i === last && (i !== idx || outro.paused)) playOutro(); else if (i !== last) fadeOutro();
   slides.forEach((s, j) => s.classList.toggle('active', j === i));
   idx = i; step = n; applySteps(slides[i], n);
   $('#bar').style.width = ((i + 1) / slides.length * 100) + '%';
@@ -450,5 +462,5 @@ document.addEventListener('touchend', e => { if (tx === null) return; const dx =
 function fit() { $('#stage').style.setProperty('--k', Math.min(innerWidth / 1920, innerHeight / 1080)); }
 addEventListener('resize', fit); fit();
 const start = parseInt(location.hash.slice(1)); go(isNaN(start) ? 0 : start - 1, 0);
-window.deck = { go, slides, maxStep, intro };
+window.deck = { go, slides, maxStep, intro, outro };
 })();

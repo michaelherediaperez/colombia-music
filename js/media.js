@@ -22,6 +22,8 @@ window.MEDIA = {
     tamboralegre: 'media/inst-tambor-alegre.jpg', cununo: 'media/inst-cununo.jpg', marimba: 'media/inst-marimba.jpg',
     guitar: 'media/inst-guitar.jpg', accordion: 'media/inst-accordion.jpg', clarinet: 'media/inst-clarinet.jpg',
     tiple: 'media/inst-tiple.jpg', guacharaca: 'media/inst-guacharaca.jpg', arpa: 'media/inst-arpa.jpg',
+    // slide 9 uses white-background versions
+    'accordion-plain': 'media/inst-accordion-plain.jpg', 'cununo-plain': 'media/inst-cununo-plain.jpg', 'marimba-plain': 'media/inst-marimba-plain.jpg',
     // region slides — a landscape and a traditional costume for each
     'region-caribe': 'media/region-caribe.jpg', 'dress-caribe': 'media/dress-caribe.jpg',
     'region-pacifico': 'media/region-pacifico.jpg', 'dress-pacifico': 'media/dress-pacifico.jpg',
@@ -35,6 +37,7 @@ window.MEDIA = {
   },
   audio: {
     intro: 'records/intro-sample.mp3',   // slide 1: starts when the deck opens, stops on slide 2
+    outro: 'records/outro-sample.mp3',   // last slide: starts when it comes on, fades if you go back
     tiple: 'records/sound-tiple.mp3',
     accordion: 'records/sound-accordion.mp3', guacharaca: 'records/sound-guacharaca.mp3',
     marimba: 'records/sound-marimba.mp3', cununo: 'records/sound-cununo.mp3', arpa: 'records/sound-arpa.mp3',
@@ -59,8 +62,8 @@ window.MEDIA = {
   audioLabel: {
     tiple: ['Listen: the tiple', 'Vino tinto (pasillo) · Fulgencio García'],
     accordion: ['Listen', ''], guacharaca: ['Listen', ''], marimba: ['Listen', ''], cununo: ['Listen', ''], arpa: ['Listen', ''],
-    caribe: ['Listen: puya', 'La puya rebelde'], pacifico: ['Listen: juga', 'La guayabita'], andes: ['Listen: bambuco', 'Flor de romero'],
-    llanos: ['Listen: zumbaquezumba', 'Zumbaquezumba'], amazonia: ['Listen: Amazon', 'Madre selva · Grupo Putumayo'], islas: ['Listen: soca', 'Rub a Dub'],
-    decembrina: ['Listen: música decembrina', 'Los sabanales · Los Corraleros de Majagual'],
+    caribe: ['Listen: La puya rebelde', 'Vallenato'], pacifico: ['Listen: La guayabita', 'Juga'], andes: ['Listen: Flor de romero', 'Bambuco'],
+    llanos: ['Listen: Zumba que zumba', 'Joropo'], amazonia: ['Listen: the Amazon', 'Instruments of the Colombian Amazon'], islas: ['Listen: Rub a Dub', 'Socca'],
+    decembrina: ['Listen: Los sabanales', 'Los Corraleros de Majagual'],
   },
 };
