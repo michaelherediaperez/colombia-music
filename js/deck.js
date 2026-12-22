@@ -199,8 +199,8 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
   const roots = [
     { n: 'Indigenous', c: '#E9A23B', t: 'Flutes like the <b>gaita</b> and the <b>quena</b>, maracas, rattles and ritual songs for the land.',
       pics: [['gaita', 'Gaita'], ['quena', 'Quena'], ['maracas', 'Maracas']] },
-    { n: 'African', c: '#D64933', t: 'Drums like the <b>tambor alegre</b> and <b>cununo</b>, the <b>marimba</b>, call-and-response singing.',
-      pics: [['tamboralegre', 'Tambor alegre'], ['cununo-plain', 'Cununo'], ['marimba-plain', 'Marimba']] },
+    { n: 'African', c: '#D64933', t: 'Drums like the <b>tambor hembra</b> and <b>cununo</b>, the <b>marimba</b>, call-and-response singing.',
+      pics: [['tamboralegre', 'Tambor hembra'], ['cununo-plain', 'Cununo'], ['marimba-plain', 'Marimba']] },
     { n: 'European', c: '#4F86D9', t: 'The <b>guitar</b> and string family, sung verses (coplas, décimas), brass bands and later the <b>accordion</b>.',
       pics: [['guitar', 'Guitar'], ['clarinet', 'Clarinet'], ['accordion-plain', 'Accordion']] },
   ];
@@ -267,7 +267,7 @@ const REGIONS = [
   { id: 'caribe', axes: ['caro', 'care'], es: 'Región Caribe', name: 'Caribbean', theme: 'dark',
     tag: 'Where Indigenous flutes, African drums and Spanish verse first met.',
     rhythms: ['Cumbia', 'Porro', 'Fandango', 'Bullerengue', 'Mapalé', 'Champeta', 'Vallenato'],
-    inst: ['Gaitas', 'Caña de millo', 'Tambor alegre', 'Maracas', 'Accordion', 'Caja vallenata', 'Guacharaca'],
+    inst: ['Gaitas', 'Caña de millo', 'Tambor hembra', 'Maracas', 'Accordion', 'Caja vallenata', 'Guacharaca'],
     dress: 'Pollera colorá', fact: 'Vallenato (accordion, caja and guacharaca) is UNESCO heritage in need of urgent safeguarding (2015).' },
   { id: 'pacifico', axes: ['pacn', 'pacs'], es: 'Región Pacífica', name: 'Pacific', theme: 'light',
     tag: 'Rainforest, rivers and the strongest African roots in the country.',
