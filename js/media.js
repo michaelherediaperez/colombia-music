@@ -17,7 +17,7 @@ window.MEDIA = {
     tatacoa: 'media/place-tatacoa.jpg', lajas: 'media/place-las-lajas.jpg',
     pacific: 'media/place-pacific-coast.jpg', cano: 'media/place-cano-cristales.jpg',
     amazon: 'media/place-amazon.jpg', sanandres: 'media/place-san-andres.jpg',
-    // slides 9–11 — instruments
+    // slides 9, 11 and 12: instruments
     gaita: 'media/inst-gaita.jpg', quena: 'media/inst-quena.jpg', maracas: 'media/inst-maracas.jpg',
     tamboralegre: 'media/inst-tambor-alegre.jpg', cununo: 'media/inst-cununo.jpg', marimba: 'media/inst-marimba.jpg',
     guitar: 'media/inst-guitar.jpg', accordion: 'media/inst-accordion.jpg', clarinet: 'media/inst-clarinet.jpg',

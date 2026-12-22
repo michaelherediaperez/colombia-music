@@ -11,8 +11,8 @@ A missing clip just shows "add records/…" under its play button.
 
 | Slide | File | What to look for |
 |---|---|---|
-| 10 · Tiple | `sound-tiple.mp3` | Tiple solo playing a bambuco or pasillo |
-| 11 · Instruments | `sound-accordion.mp3` | Vallenato accordion intro |
+| 11 · Tiple | `sound-tiple.mp3` | Tiple solo playing a bambuco or pasillo |
+| 12 · Instruments | `sound-accordion.mp3` | Vallenato accordion intro |
 | 11 | `sound-guacharaca.mp3` | Guacharaca scraping a vallenato rhythm |
 | 11 | `sound-marimba.mp3` | Marimba de chonta (currulao) |
 | 11 | `sound-cununo.mp3` | Cununo drums (currulao) |

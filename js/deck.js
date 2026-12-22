@@ -209,7 +209,7 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
     <div class="pics">${r.pics.map(([k, cap]) => `<div>${ph(k, cap, 'rel', 'width:150px;height:150px;border-width:4px')}<p class="cap" style="font-size:21px;color:var(--paper)">${cap}</p></div>`).join('')}</div></div>`).join('');
 }
 
-/* 11 · five more instruments (colombia.co) */
+/* 12 · five more instruments (colombia.co) */
 {
   const inst = [
     { k: 'accordion', n: 'Accordion', r: 'Caribbean', c: '#F6CF45', d: 'The lead voice of vallenato' },
@@ -226,7 +226,7 @@ $$('#titleMap path.dp').forEach(p => { p.style.fill = 'rgba(244,180,26,.04)'; p.
     <div class="aud sm" data-audio="${x.k}" data-play-at="${i + 1}" style="margin-top:14px"></div></div>`).join('');
 }
 
-/* 12 · twelve axes */
+/* 10 · twelve axes */
 {
   const order = Object.keys(AX);
   mapSVG($('#axMap'), { anim: true, fill: d => AX[d.ax].c, order: d => order.indexOf(d.ax), pacFill: AX.pacs.c, pacOrder: 3, inset: AX.insu.c });
